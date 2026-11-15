@@ -42,6 +42,9 @@ import {
 	align_prm,
 	PageSelectControl,
 	ArchiveSelectControl,
+	ArchiveTermSelect,
+	archiveBaseUrl,
+	archiveTermQuery,
 	SingleImageSelect,
 	IconSelectControl,
 	TypographyControls,
@@ -171,6 +174,7 @@ export default function Edit(props: DesignButtonEditProps) {
 		buttonKey,
 		linkKind,
 		selectedSlug,
+		archiveTerm,
 		selectedPageUrl,
 		modalClassName,
 		stretchInfo,
@@ -643,9 +647,24 @@ export default function Edit(props: DesignButtonEditProps) {
 							onChange={(postInfo) => {
 								setAttributes({
 									selectedSlug: postInfo?.slug ?? "",
+									//アーカイブを選び直したら、絞り込みは外す
+									archiveTerm: undefined,
 									selectedPageUrl: postInfo
 										? toPortableUrl(postInfo.link, itmar_option.home_url)
 										: "",
+								});
+							}}
+						/>
+					)}
+					{linkKind === "archive" && selectedSlug && (
+						<ArchiveTermSelect
+							postType={selectedSlug}
+							value={archiveTerm}
+							onChange={(next) => {
+								setAttributes({
+									archiveTerm: next,
+									selectedPageUrl:
+										archiveBaseUrl(selectedPageUrl) + archiveTermQuery(next),
 								});
 							}}
 						/>

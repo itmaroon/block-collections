@@ -648,6 +648,66 @@ class HamburgerMenu {
 	};
 }
 
+/*
+ * ハンバーガーボタンを、指定した要素（data-follow-target）の高さの中央に追従させる。
+ * ボタンは position:fixed なので、追従先がスクロールで動く間はボタンも一緒に動き、
+ * 追従先が画面の上端に留まる（position: sticky など）と、設定した Top の位置で止まる。
+ * 設定した Top の値（式でもよい）を下限にして、追従先の中央との大きいほうに置く。
+ * 追従先が無い・表示されていない・ボタンが非表示のときは何もしない。
+ */
+const initHamburgerFollow = () => {
+	document
+		.querySelectorAll<HTMLElement>(".itmar_hamberger_btn[data-follow-target]")
+		.forEach((btn) => {
+			if (btn.dataset.itmarFollowBound) return;
+			const selector = btn.dataset.followTarget;
+			const baseTop = btn.style.top; //設定した位置（インライン）
+			if (!selector || !baseTop || baseTop === "auto") return;
+			btn.dataset.itmarFollowBound = "1";
+
+			/*
+			 * 下限（設定した Top）の計算用。ボタン自身の top を読むと、ボタンに transition が
+			 * あるとき、動いている途中の値が返ってしまう。同じ値を持つ見えない要素で読む。
+			 */
+			const probe = document.createElement("div");
+			probe.setAttribute("aria-hidden", "true");
+			probe.style.cssText = `position:fixed;visibility:hidden;pointer-events:none;width:0;height:0;top:${baseTop};`;
+			document.body.appendChild(probe);
+
+			let queued = false;
+			const update = () => {
+				queued = false;
+				const target = document.querySelector<HTMLElement>(selector);
+				if (!target || getComputedStyle(btn).display === "none") {
+					btn.style.top = baseTop;
+					return;
+				}
+				const r = target.getBoundingClientRect();
+				if (r.width === 0 && r.height === 0) {
+					btn.style.top = baseTop;
+					return;
+				}
+				probe.style.fontSize = getComputedStyle(btn).fontSize;
+				const minTop = parseFloat(getComputedStyle(probe).top) || 0;
+				const center = r.top + (r.height - btn.offsetHeight) / 2;
+				btn.style.top =
+					center > minTop ? `${Math.round(center * 10) / 10}px` : baseTop;
+			};
+			const schedule = () => {
+				if (queued) return;
+				queued = true;
+				//描画の更新に頼らない（非表示のタブでも止まらないように）。1コマ分だけ待って、まとめて処理する
+				setTimeout(update, 16);
+			};
+			window.addEventListener("scroll", schedule, { passive: true });
+			window.addEventListener("resize", schedule);
+			//追従先は、あとから描画されることがある（投稿一覧など）
+			window.addEventListener("load", schedule);
+			schedule();
+			setTimeout(schedule, 800);
+		});
+};
+
 //メニューのIDからメニューを引く（外からの合図で開閉するため）
 const menuRegistry = new Map<string, HamburgerMenu>();
 
@@ -677,8 +737,10 @@ const initHamburgers = () => {
 
 if (document.readyState === "loading") {
 	document.addEventListener("DOMContentLoaded", initHamburgers);
+	document.addEventListener("DOMContentLoaded", initHamburgerFollow);
 } else {
 	initHamburgers();
+	initHamburgerFollow();
 }
 
 //外からの合図。引き出しとして動いているときだけ開く（デスクトップの通常表示ではパネルは常に見えている）

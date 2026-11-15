@@ -87,3 +87,9 @@ export default createSave((text) => text);
 
 /** 昔の save()（サイトの言語で訳した文言を保存していたもの） */
 export const legacySave = createSave((text) => __(text, "block-collections"));
+
+/**
+ * 日本語のサイトで保存された内容（ボタンが「コピー」）。上の legacySave は、エディターに読み込まれた翻訳に頼るので、
+ * 翻訳ファイルに無い・読み込まれていないときは「Copy」になり、検証に失敗する。翻訳に頼らず、直接読めるようにしておく。
+ */
+export const legacySaveJa = createSave((text) => (text === "Copy" ? "コピー" : text));

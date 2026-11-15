@@ -242,6 +242,9 @@ export default function save(
 							style={isIconMenu ? { ...hamburgerVars, ...menuIconVars(menuIcon) } : hamburgerVars}
 							aria-expanded="false"
 							aria-controls={wrapId}
+							{...(hamburger_style?.followSelector
+								? { "data-follow-target": hamburger_style.followSelector }
+								: {})}
 						>
 							<span></span>
 							<span></span>

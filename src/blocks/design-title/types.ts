@@ -64,6 +64,7 @@ export interface TitleAttributes {
 	charAnime?: CharAnime;
 	is_title_menu: boolean;
 	selectedSlug: string;
+	archiveTerm?: { taxonomy: string; slug: string };
 	selectedPageUrl: string;
 	isBlank: boolean;
 	align: string;

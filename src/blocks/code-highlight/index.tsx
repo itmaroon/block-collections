@@ -4,7 +4,7 @@ import type { BlockConfiguration } from "@wordpress/blocks";
 import "./style.scss";
 
 import Edit from "./edit";
-import save, { legacySave } from "./save";
+import save, { legacySave, legacySaveJa } from "./save";
 import metadata from "./block.json";
 import type { CodeHighlightAttributes } from "./types";
 
@@ -24,6 +24,14 @@ const settings = {
 			(metadata as { attributes?: unknown }).attributes,
 		supports: (metadata as { supports?: unknown }).supports,
 		save: legacySave,
+	},
+	{
+		apiVersion: (metadata as { apiVersion?: number }).apiVersion,
+		attributes:
+			(settings as unknown as { attributes?: unknown }).attributes ??
+			(metadata as { attributes?: unknown }).attributes,
+		supports: (metadata as { supports?: unknown }).supports,
+		save: legacySaveJa,
 	},
 ];
 

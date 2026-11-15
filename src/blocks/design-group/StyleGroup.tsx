@@ -287,7 +287,7 @@ export const createGroupStyleCss = (
 					margin-top: ${menuTopMargin};
 					transform: translateX(-100%);
 					transition: all 0.5s ease 0s;
-					z-index: 120;
+					z-index: ${typeof zIndex === "number" ? zIndex : 120};
 					height: calc(100vh - ${menuTopMargin});
 					/*
 					 * パネルの高さは、「実際に見える高さ」にする。iPhone の Safari（iOS 26）は、
@@ -302,6 +302,15 @@ export const createGroupStyleCss = (
 				${scope} > div,
 				${scope} > div > .group_contents {
 					height: 100%;
+				}
+				/*
+				 * 引き出しパネルの中身は、パネルの高さに収まらなければスクロールさせる。
+				 * 縦並びの子は min-height: 0 を持つので、既定の flex-shrink: 1 のままだと、
+				 * パネルの高さに合わせて子が潰れ、中身が下の子に重なる。
+				 * :where() で詳細度を 0 にして、子ブロック側の flex の指定を優先する。
+				 */
+				:where(${scope} > div > .group_contents) > * {
+					flex-shrink: 0;
 				}
 				${scope}.open {
 					transform: translateX(0);

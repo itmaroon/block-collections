@@ -26,6 +26,7 @@ export interface DesignButtonAttributes {
 	displayType: DisplayType;
 	linkKind: string;
 	selectedSlug: string;
+	archiveTerm?: { taxonomy: string; slug: string };
 	selectedPageUrl: string;
 	modalClassName: string;
 	stretchInfo: StretchInfo;

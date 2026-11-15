@@ -97,6 +97,8 @@ export interface HamburgerStyle {
 	vertValue?: string;
 	horBase?: "left" | "right";
 	horValue?: string;
+	/** 縦位置が、この要素の高さの中央に追従する（CSS セレクター）。上基準のときだけ効く。 */
+	followSelector?: string;
 }
 
 export interface GroupAttributes {

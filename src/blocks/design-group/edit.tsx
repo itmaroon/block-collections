@@ -11,6 +11,7 @@ import {
 	ShadowElm,
 	AnimationBlock,
 	BlockPlace,
+	PositionValueControl,
 	ToggleElement,
 	IconSelectControl,
 } from "itmar-block-packages";
@@ -714,18 +715,17 @@ export default function Edit(props: GroupEditProps) {
 										});
 									}}
 								/>
-								<UnitControl
-									dragDirection="s"
-									onChange={(newValue?: string) => {
-										setAttributes({
-											hamburger_style: {
-												...(hamburger_style ?? {}),
-												vertValue: newValue ?? "2em",
-											},
-										});
-									}}
-									value={hamburger_style?.vertValue || "2em"}
-								/>
+								<PositionValueControl
+										value={hamburger_style?.vertValue || "2em"}
+										onChange={(newValue: string) => {
+											setAttributes({
+												hamburger_style: {
+													...(hamburger_style ?? {}),
+													vertValue: newValue || "2em",
+												},
+											});
+										}}
+									/>
 							</PanelRow>
 							<PanelRow className="position_row itmar_hamburger_pos">
 								<ComboboxControl
@@ -743,19 +743,35 @@ export default function Edit(props: GroupEditProps) {
 										});
 									}}
 								/>
-								<UnitControl
-									dragDirection="e"
-									onChange={(newValue?: string) => {
-										setAttributes({
-											hamburger_style: {
-												...(hamburger_style ?? {}),
-												horValue: newValue ?? "2em",
-											},
-										});
-									}}
-									value={hamburger_style?.horValue || "2em"}
-								/>
+								<PositionValueControl
+										value={hamburger_style?.horValue || "2em"}
+										onChange={(newValue: string) => {
+											setAttributes({
+												hamburger_style: {
+													...(hamburger_style ?? {}),
+													horValue: newValue || "2em",
+												},
+											});
+										}}
+									/>
 							</PanelRow>
+							<TextControl
+								label={__("Follow element (CSS selector)", "block-collections")}
+								value={hamburger_style?.followSelector || ""}
+								placeholder=".wp-block-itmar-post-crumbs"
+								help={__(
+									"The button's vertical position follows the center of this element while it scrolls, and stops at the Top distance above. The button must be based on the top.",
+									"block-collections",
+								)}
+								onChange={(newValue: string) => {
+									setAttributes({
+										hamburger_style: {
+											...(hamburger_style ?? {}),
+											followSelector: newValue.trim(),
+										},
+									});
+								}}
+							/>
 								</>
 							)}
 							<RangeControl

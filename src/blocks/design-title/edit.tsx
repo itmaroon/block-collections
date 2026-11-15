@@ -10,6 +10,9 @@ import {
 	ShadowElm,
 	PageSelectControl,
 	ArchiveSelectControl,
+	ArchiveTermSelect,
+	archiveBaseUrl,
+	archiveTermQuery,
 	IconSelectControl,
 	TypographyControls,
 	isValidUrlWithUrlApi,
@@ -293,6 +296,7 @@ export default function Edit({
 		is_title_menu,
 		mobile_submenu,
 		selectedSlug,
+		archiveTerm,
 		selectedPageUrl,
 		isBlank,
 		dateValue,
@@ -1190,8 +1194,22 @@ export default function Edit({
 									setAttributes({
 										selectedSlug: postInfo.slug,
 										selectedPageUrl: portableUrl,
+										//アーカイブを選び直したら、絞り込みは外す
+										archiveTerm: undefined,
 									});
 								}
+							}}
+						/>
+					)}
+					{linkKind === "archive" && selectedSlug && (
+						<ArchiveTermSelect
+							postType={selectedSlug}
+							value={archiveTerm}
+							onChange={(next) => {
+								const url =
+									archiveBaseUrl(selectedPageUrl) + archiveTermQuery(next);
+								setUrlValue(url);
+								setAttributes({ archiveTerm: next, selectedPageUrl: url });
 							}}
 						/>
 					)}
