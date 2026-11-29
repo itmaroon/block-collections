@@ -1,4 +1,15 @@
+import { initTextEffects } from "./textEffects";
+import { initMarqueeTitles } from "./marquee";
 import { __ } from "@wordpress/i18n";
+import { initCircleTitles } from "./circleText";
+import { getTitleAnimationType } from "./titleAnimation";
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { initCircleTitles(); initMarqueeTitles(); initTextEffects(); });
+else { initCircleTitles(); initMarqueeTitles(); initTextEffects(); }
+// Blocks inserted by query/slider rendering receive independent path IDs too.
+new MutationObserver((records) => {
+	if (records.some(record => record.type === "attributes" || [...record.removedNodes].some(node => node instanceof Element && (node.matches(".wp-block-itmar-design-title") || node.querySelector(".wp-block-itmar-design-title"))))) requestAnimationFrame(() => {initMarqueeTitles();initTextEffects();});
+	if (records.some((record) => [...record.addedNodes].some((node) => node instanceof Element && (node.matches(".wp-block-itmar-design-title") || node.querySelector(".wp-block-itmar-design-title"))))) { initCircleTitles(); initMarqueeTitles(); initTextEffects(); }
+}).observe(document.documentElement, { childList: true, subtree: true, attributes:true, attributeFilter:["data-attributes"] });
 
 import apiFetch from "@wordpress/api-fetch";
 import { styleDataApply } from "itmar-block-packages/front";
@@ -691,13 +702,14 @@ jQuery(function ($) {
 	};
 
 	const register = (title: HTMLElement): void => {
+		if (title.querySelector(".itmar-title-circle")) return;
 		if (registered.has(title)) return;
 		registered.add(title);
 		let cfg: CharAnime | null = null;
 		try {
-			cfg = normalizeCharAnime(
-				JSON.parse(title.dataset.attributes ?? "{}").charAnime,
-			);
+			const attributes = JSON.parse(title.dataset.attributes ?? "{}");
+			if (["rotate", "marquee"].includes(getTitleAnimationType(attributes))) return;
+			cfg = normalizeCharAnime(attributes.charAnime);
 		} catch {
 			return;
 		}

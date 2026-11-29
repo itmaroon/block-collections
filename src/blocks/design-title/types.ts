@@ -1,7 +1,12 @@
+import type { TextOutline, TextShadow } from "./textEffects";
 import type { CSSProperties } from "react";
 import type { BoxValues } from "../../shared/types";
 import type { FluidSize } from "./headingSize";
 import type { CharAnime } from "./charAnime";
+import type { CircleText } from "./circleText";
+import type { TitleMarquee } from "./marquee";
+import type { TextGradient } from "./textGradient";
+import type { TitleRotation } from "./titleRotation";
 
 export type TitleOptionStyle = Record<string, any>;
 
@@ -61,7 +66,13 @@ export interface TitleAttributes {
 	headingFluidDesktop?: FluidSize;
 	headingFluidMobile?: FluidSize;
 	/** 文字ごとのアニメーション（順次表示・せり上がり）。未設定ならなし */
-	charAnime?: CharAnime;
+	charAnime?: CharAnime | { pattern: "rotate" | "marquee" };
+	circleText?: CircleText;
+	titleRotation?: TitleRotation;
+	marquee?: TitleMarquee;
+	textGradient?: TextGradient;
+	textOutline?: TextOutline;
+	textShadow?: TextShadow;
 	is_title_menu: boolean;
 	selectedSlug: string;
 	archiveTerm?: { taxonomy: string; slug: string };

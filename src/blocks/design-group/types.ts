@@ -1,3 +1,5 @@
+import type { ScrollMotion } from "./scrollMotion";
+import type { GroupBackgroundImage } from "./backgroundImage";
 import type { IconStyle } from "itmar-block-packages";
 import type { GroupDomType } from "./domTypes";
 
@@ -102,6 +104,9 @@ export interface HamburgerStyle {
 }
 
 export interface GroupAttributes {
+ scrollScene?: boolean;
+ scrollMotion?: ScrollMotion;
+	backgroundImage?: GroupBackgroundImage;
 	className: string;
 	domType: GroupDomType;
 	formID: string;
@@ -124,6 +129,7 @@ export interface GroupAttributes {
 	zIndex?: number;
 	/** Scroll only this group when its contents do not fit. Unset does nothing */
 	scrollInside?: boolean;
+	clipContent?: boolean;
 	/** 対象の要素が画面から外れたとき、このグループを拡大する */
 	scrollScale?: {
 		target?: string;
@@ -154,6 +160,7 @@ export interface GroupAttributes {
 }
 
 export interface GroupEditProps {
+	isSelected?: boolean;
 	attributes: GroupAttributes;
 	setAttributes: (attributes: Partial<GroupAttributes>) => void;
 	clientId: string;

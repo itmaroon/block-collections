@@ -1,3 +1,4 @@
+import {notifyScrollMotion} from "./scrollMotionLoader";
 import { __ } from "@wordpress/i18n";
 import { styleDataApply } from "itmar-block-packages/front";
 import { MOBILE_QUERY } from "../breakpoints";
@@ -23,6 +24,7 @@ styleDataApply(createGroupStyleCss, ".wp-block-itmar-design-group", {
 		target: Element,
 		attributes: GroupAttributes,
 	) => {
+		notifyScrollMotion(target, attributes);
 		const parallax = attributes.parallax_obj;
 		if (!parallax?.type) return;
 

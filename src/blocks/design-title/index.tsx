@@ -7,7 +7,7 @@ import "./style.scss";
  * Internal dependencies
  */
 import Edit from "./edit";
-import save, { legacySave, entityLegacySave } from "./save";
+import save, { legacySave, entityLegacySave, supportOrderLegacySave, originalSupportSave, originalSupportNumberSave, originalSupportEntitySave } from "./save";
 import metadata from "./block.json";
 import { ReactComponent as Title } from "./title.svg";
 import type { TitleAttributes, TitleEditProps } from "./types";
@@ -56,6 +56,18 @@ const settings = {
 // 昔の save() で保存された内容（サイトの言語で訳した文言・書式）を、読めるようにする。
 // deprecated の定義は、ブロックの定義を引き継がないので、attributes・supports・apiVersion を、自分で持たせる
 (settings as unknown as { deprecated: unknown[] }).deprecated = [
+	...[originalSupportSave, originalSupportNumberSave, originalSupportEntitySave].map((legacy) => ({
+		apiVersion: metadata.apiVersion,
+		attributes: (settings as unknown as { attributes: unknown }).attributes,
+		supports: metadata.supports,
+		save: legacy,
+	})),
+	{
+		apiVersion: metadata.apiVersion,
+		attributes: (settings as unknown as { attributes: unknown }).attributes,
+		supports: metadata.supports,
+		save: supportOrderLegacySave,
+	},
 	{
 		apiVersion: (metadata as { apiVersion?: number }).apiVersion,
 		attributes:

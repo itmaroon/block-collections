@@ -50,7 +50,11 @@ export default function save(
 		menuIcon,
 		zIndex,
 		scrollInside,
+		clipContent,
 		scrollScale,
+		backgroundImage,
+        scrollScene,
+        scrollMotion,
 	} = attributes;
 
 	/*
@@ -63,7 +67,11 @@ export default function save(
 		menuTrigger: _menuTrigger,
 		menuIcon: _menuIcon,
 		scrollInside: _scrollInside,
+		clipContent: _clipContent,
 		scrollScale: _scrollScale,
+		backgroundImage: _backgroundImage,
+        scrollScene: _scrollScene,
+        scrollMotion: _scrollMotion,
 		...otherAttributes
 	} = attributes;
 	const schemaOrdered = inSchemaOrder(otherAttributes as Record<string, unknown>);
@@ -85,6 +93,10 @@ export default function save(
 			...(menuTrigger === "icon" && menuIcon !== undefined && { menuIcon }),
 			...(scrollInside && { scrollInside }),
 			...(scrollScale !== undefined && { scrollScale }),
+			...(clipContent !== undefined && { clipContent }),
+			...(backgroundImage !== undefined && { backgroundImage }),
+            ...(scrollScene !== undefined && {scrollScene}),
+            ...(scrollMotion !== undefined && {scrollMotion}),
 		}),
 	});
 

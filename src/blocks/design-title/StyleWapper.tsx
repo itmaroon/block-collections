@@ -1,3 +1,5 @@
+import { textEffectsCss } from "./textEffects";
+import { textGradientCss } from "./textGradient";
 import {
 	radius_prm,
 	space_prm,
@@ -11,6 +13,8 @@ import type {
 } from "./types";
 import { MEDIA_MOBILE } from "../breakpoints";
 import { createHeadingSizeCss } from "./headingSize";
+import { normalizeTitleRotation } from "./titleRotation";
+import { getTitleAnimationType } from "./titleAnimation";
 import { completeOptionStyle } from "./optionStyleDefaults";
 import { currentViewLang, textForLang } from "./langCore";
 
@@ -459,6 +463,8 @@ export const createTitleStyleCss = (
 	} = attributes;
 
 	const headingSelector = `${innerScope} ${headingType}`;
+	const rotation = normalizeTitleRotation(attributes);
+	const rotationTarget = getTitleAnimationType(attributes) === "rotate" ? `${innerScope} .itmar-title-circle` : headingSelector;
 	const background =
 		bgColor_underLine ||
 		bgGradient_underLine ||
@@ -555,9 +561,18 @@ export const createTitleStyleCss = (
 		${innerScope} a { text-decoration:none !important; }
 		/* リンクで包んだときの外側の a。ブラウザ既定の青・下線・訪問済みの色が出ないようにする */
 		${rootScope} > a, ${rootScope} > a:visited { text-decoration:none !important; color:inherit; }
+		${getTitleAnimationType(attributes) === "marquee" ? `
+		${rootScope}${rootScope}{width:${default_val.width || "100%"};min-width:0;max-width:100%;}
+		${innerScope}{width:100%;min-width:0;}
+		${MEDIA_MOBILE}{${rootScope}${rootScope}{width:${mobile_val.width || "100%"};}}
+		` : ""}
+		${attributes.textGradient ? `${headingSelector},${innerScope} .itmar-marquee-item {${textGradientCss(attributes.textGradient)}}` : ""}
+		${textEffectsCss(attributes,innerScope,headingSelector)}
 		${underlineCss}
 		${submenuCss}
 		${is_waiting ? createWaitingCss(innerScope) : ""}
 		${createOptionStyleCss(attributes, innerScope, scopes.lang ?? currentViewLang())}
+		${rotation.direction !== "none" ? `${rotationTarget} { animation: itmar-title-continuous-turn ${rotation.duration}s linear infinite ${rotation.direction === "counterclockwise" ? "reverse" : "normal"};transform-origin:center; }
+		@media(prefers-reduced-motion:reduce){${rotationTarget}{animation:none!important}}` : ""}
 	`;
 };

@@ -62,6 +62,7 @@ const protectEntities = (json: string): string =>
 export function createSave(
 	format: typeof displayFormated,
 	protectLangEntities = true,
+	legacySupportOrder: boolean | "original" = false,
 ) {
 	return function save({ attributes }: TitleSaveProps) {
 	const {
@@ -86,8 +87,17 @@ export function createSave(
 		headingFluidDesktop,
 		headingFluidMobile,
 		charAnime,
+		circleText,
+		titleRotation,
+		marquee,
+		textGradient,
+		textOutline,
+		textShadow,
 		langSwitch,
 		langManual,
+		archiveTerm,
+		fontFamily,
+		metadata: blockMetadata,
 		...styleAttributes
 	} = attributes;
 
@@ -124,8 +134,30 @@ export function createSave(
 	// 		? { marginLeft: "auto" }
 	// 		: {};
 	const optionStyleObj = toOptionStyleObject(optionStyle);
+	/*
+	 * アーカイブのリンクの絞り込み（archiveTerm）。styleAttributes に混ぜると、編集した順（末尾）と
+	 * 読み直したとき（block.json の定義順）で位置が食い違い、無効になる。styleAttributes の直後に固定し、
+	 * 未設定のときは出さない（既存のブロックの保存内容は変わらない）。
+	 */
 	const dataAttributes: Record<string, unknown> = {
-		...styleAttributes,
+		// Before canonical ordering was introduced, support attributes stayed in
+		// their parsed positions among textColor/className/style. Preserve that
+		// exact serializer for deprecated blocks, rather than rewriting content.
+		...(legacySupportOrder === "original"
+			? Object.fromEntries(Object.entries(attributes).filter(([key]) =>
+				Object.prototype.hasOwnProperty.call(styleAttributes, key) ||
+				["fontFamily", "metadata", "archiveTerm"].includes(key)))
+			: styleAttributes),
+		// Typography and block labels may be edited in either order. Keep their
+		// data-attribute order stable when WordPress parses the block again.
+		...(legacySupportOrder === "original" ? {} : legacySupportOrder ? {
+			...(blockMetadata !== undefined ? { metadata: blockMetadata } : {}),
+			...(fontFamily !== undefined ? { fontFamily } : {}),
+		} : {
+			...(fontFamily !== undefined ? { fontFamily } : {}),
+			...(blockMetadata !== undefined ? { metadata: blockMetadata } : {}),
+		}),
+		...(legacySupportOrder !== "original" && archiveTerm !== undefined ? { archiveTerm } : {}),
 		headingType,
 		linkKind,
 		menu_pos,
@@ -154,6 +186,14 @@ export function createSave(
 	if (charAnime !== undefined) {
 		dataAttributes.charAnime = charAnime;
 	}
+	if (circleText !== undefined) {
+		dataAttributes.circleText = circleText;
+	}
+	if (titleRotation !== undefined) dataAttributes.titleRotation = titleRotation;
+	if (marquee !== undefined) dataAttributes.marquee = marquee;
+	if (textGradient !== undefined) dataAttributes.textGradient = textGradient;
+	if (textOutline !== undefined) dataAttributes.textOutline = textOutline;
+	if (textShadow !== undefined) dataAttributes.textShadow = textShadow;
 	const blockProps = useBlockProps.save({
 		"data-attributes": JSON.stringify(dataAttributes),
 		style: {
@@ -284,6 +324,11 @@ export function createSave(
 }
 
 export default createSave(displayFormatedForSave);
+export const supportOrderLegacySave = createSave(displayFormatedForSave, true, true);
+/** Pre-canonical serializer, including the original block-support positions. */
+export const originalSupportSave = createSave(displayFormatedForSave, true, "original");
+export const originalSupportNumberSave = createSave(displayFormated, true, "original");
+export const originalSupportEntitySave = createSave(displayFormatedForSave, false, "original");
 
 /** 昔の save()（サイトの言語で書式を決めていたもの） */
 export const legacySave = createSave(displayFormated);

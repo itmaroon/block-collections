@@ -1,3 +1,6 @@
+import { mountTextEffects, normalizeOutline, normalizeTextShadow } from "./textEffects";
+import { mountMarquee, normalizeMarquee } from "./marquee";
+import { normalizeTextGradient } from "./textGradient";
 import { __ } from "@wordpress/i18n";
 import * as React from "react";
 import type { CSSProperties } from "react";
@@ -21,6 +24,9 @@ import {
 } from "itmar-block-packages";
 
 import { createTitleInnerScope, createTitleStyleCss } from "./StyleWapper";
+import { mountCircleText, isCirclePercentageWidth, type CircleLayout } from "./circleText";
+import { normalizeTitleRotation, type TitleRotation } from "./titleRotation";
+import { getTitleAnimationType, type TitleAnimationType } from "./titleAnimation";
 import {
 	formatStoredTitleDate,
 	formatTitleDate,
@@ -384,7 +390,7 @@ export default function Edit({
 	const blockProps = useBlockProps({
 		ref: blockRef,
 		style: blockStyle,
-		className: editorRootClass,
+		className: `${editorRootClass}${getTitleAnimationType(attributes) === "rotate" && titleType === "plaine" ? " has-itmar-circle-text" : ""}`,
 	});
 	const editorStyleCss = createTitleStyleCss(attributes, {
 		root: editorRootScope,
@@ -759,7 +765,7 @@ export default function Edit({
 	const charCfg = normalizeCharAnime(charAnime);
 	const charSplit = useMemo(
 		() =>
-			charPhase !== "off" && charCfg
+			charPhase !== "off" && charCfg && getTitleAnimationType(attributes) !== "rotate"
 				? splitCharsHtml(headingContentVal)
 				: { html: "", count: 0 },
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -799,7 +805,7 @@ export default function Edit({
 			return;
 		}
 		setAttributes({
-			charAnime: { ...CHAR_ANIME_DEFAULT, ...(charAnime ?? {}), ...patch },
+			charAnime: { ...CHAR_ANIME_DEFAULT, ...(charCfg ?? {}), ...patch },
 		});
 	};
 
@@ -851,7 +857,7 @@ export default function Edit({
 
 	//リッチテキストをコンテンツにする
 	const renderRichText = () => {
-		if (charPhase !== "off" && charCfg) {
+		if (charPhase !== "off" && charCfg && getTitleAnimationType(attributes) !== "rotate") {
 			const Tag = headingType.toLowerCase() as "h2";
 			return (
 				<Tag
@@ -865,6 +871,7 @@ export default function Edit({
 		return (
 			<RichText
 				tagName={headingType.toLowerCase() as keyof HTMLElementTagNameMap}
+				className={getTitleAnimationType(attributes) === "rotate" && titleType === "plaine" ? "itmar-circle-source" : undefined}
 				onChange={(newContent: string | { text?: string }) => {
 					let processedContent: string;
 
@@ -963,6 +970,58 @@ export default function Edit({
 	const [url_editing, setUrlValue] = useState(selectedPageUrl);
 	//日付入力用のダイアログ表示用フラグ
 	const [isDateModal, setIsDateModal] = useState(false);
+
+	const circleParent = useSelect((select) => {
+		const editor = select("core/block-editor") as any;
+		let id = editor.getBlockRootClientId(clientId);
+		while (id) {
+			const block = editor.getBlock(id);
+			if (block?.name === "itmar/design-group") return block.attributes;
+			id = editor.getBlockRootClientId(id);
+		}
+		return undefined;
+	}, [clientId]);
+	const [circleLayout, setCircleLayout] = useState<CircleLayout>({allowed:false, reason:"連続回転を選ぶには、Design Groupの高さとDesign Titleの幅％を指定してください。", width:0, height:0});
+	const animationType = getTitleAnimationType(attributes);
+	const circleWidth = (isMobile ? attributes.mobile_val : attributes.default_val)?.width;
+	useEffect(() => {
+		if (animationType === "rotate" && !isCirclePercentageWidth(circleWidth)) {
+			setAttributes({ charAnime: undefined, circleText: undefined, titleRotation: undefined });
+		}
+	}, [animationType, circleWidth, setAttributes]);
+	const rotationCfg = normalizeTitleRotation(attributes);
+	const marqueeCfg = normalizeMarquee(attributes.marquee);
+	const gradientCfg = normalizeTextGradient(attributes.textGradient);
+	const outlineCfg = normalizeOutline(attributes.textOutline);
+	const textShadowCfg = normalizeTextShadow(attributes.textShadow);
+	const setAnimationType = (type: TitleAnimationType) => {
+		if (type === "rotate" && !circleLayout.allowed) return;
+		window.clearTimeout(charPreviewTimer.current);
+		setCharPhase("off");
+		if (type === "rotate") {
+			setAttributes({ charAnime: { pattern: "rotate" }, circleText: undefined,
+				marquee: undefined, titleRotation: { direction: rotationCfg.direction === "counterclockwise" ? "counterclockwise" : "clockwise", duration: rotationCfg.duration } });
+		} else if (type === "marquee") {
+			setAttributes({charAnime:{pattern:"marquee"},marquee:marqueeCfg,circleText:undefined,titleRotation:undefined});
+		} else {
+			setAttributes({ marquee:undefined, charAnime: type ? { ...CHAR_ANIME_DEFAULT, ...(charCfg ?? {}), pattern: type } : undefined,
+				circleText: undefined, titleRotation: undefined });
+		}
+	};
+	useEffect(() => {
+		if (titleType !== "plaine" || !blockRef.current) return;
+		return mountCircleText(blockRef.current, attributes, {groupAttributes:circleParent,mobile:isMobile,onLayout:setCircleLayout});
+	}, [circleParent, isMobile, attributes.default_val, attributes.mobile_val, animationType, headingContentVal, attributes.style, attributes.fontFamily, attributes.textColor, attributes.textGradient, attributes.className, attributes.headingSizeDesktop, attributes.headingSizeMobile, attributes.headingFluidDesktop, attributes.headingFluidMobile, titleType, activeLang]);
+
+	useEffect(() => {
+		if (animationType !== "marquee" || titleType !== "plaine" || !blockRef.current) return;
+		return mountMarquee(blockRef.current, attributes.marquee);
+	}, [animationType, titleType, attributes.marquee, headingContentVal, attributes.style, attributes.fontFamily, attributes.textColor, attributes.headingSizeDesktop, attributes.headingSizeMobile, attributes.headingFluidDesktop, attributes.headingFluidMobile, attributes.textGradient, attributes.default_val, attributes.mobile_val, isMobile]);
+
+	useEffect(() => {
+		if(!blockRef.current)return;
+		return mountTextEffects(blockRef.current,attributes);
+	}, [attributes.textOutline, attributes.textShadow, attributes.style, attributes.fontFamily, attributes.headingSizeDesktop, attributes.headingSizeMobile, attributes.headingFluidDesktop, attributes.headingFluidMobile, headingContentVal, animationType, isMobile]);
 
 	const handleBurstEnd = () => {
 		// パーティクル完了で完全停止
@@ -1365,6 +1424,35 @@ export default function Edit({
 						/>
 					)}
 				</PanelBody>
+				<PanelBody title="文字の縁取り・影" initialOpen={false}>
+					<ToggleControl label="文字の縁取りを使う" checked={!!attributes.textOutline} onChange={enabled=>setAttributes({textOutline:enabled?outlineCfg:undefined})} />
+					{attributes.textOutline && <>
+						<PanelColorGradientSettings title="縁取りの色" settings={[{label:"内側の縁の色",colorValue:outlineCfg.color,onColorChange:(color?:string)=>setAttributes({textOutline:{...outlineCfg,color}})}]} />
+						<RangeControl label="縁の太さ（文字サイズ比％）" help="2％なら文字サイズ100pxで約2pxの外縁になります。文字サイズの変更に追従します。" value={outlineCfg.width*100} min={0} max={15} step={0.1} onChange={width=>setAttributes({textOutline:{...outlineCfg,width:(width??2)/100}})} />
+						<ToggleControl label="二重の縁取りを使う" checked={!!outlineCfg.outer} onChange={enabled=>setAttributes({textOutline:{...outlineCfg,outer:enabled?{color:"#5160e7",width:.008}:undefined}})} />
+						{outlineCfg.outer && <>
+							<PanelColorGradientSettings title="外側の縁取りの色" settings={[{label:"外側の縁の色",colorValue:outlineCfg.outer.color,onColorChange:(color?:string)=>setAttributes({textOutline:{...outlineCfg,outer:{...outlineCfg.outer,color}}})}]} />
+							<RangeControl label="外側の縁の太さ（文字サイズ比％）" value={outlineCfg.outer.width*100} min={0} max={10} step={0.1} onChange={width=>setAttributes({textOutline:{...outlineCfg,outer:{...outlineCfg.outer,width:(width??.8)/100}}})} />
+						</>}
+					</>}
+					<ToggleControl label="文字の影を使う" checked={!!attributes.textShadow} onChange={enabled=>setAttributes({textShadow:enabled?textShadowCfg:undefined})} />
+					{attributes.textShadow && <>
+						<PanelColorGradientSettings title="文字の影の色" settings={[{label:"影の色",colorValue:textShadowCfg.color,onColorChange:(color?:string)=>setAttributes({textShadow:{...textShadowCfg,color}})}]} />
+						<RangeControl label="影の横ずれ（px）" value={textShadowCfg.x} min={-60} max={60} onChange={x=>setAttributes({textShadow:{...textShadowCfg,x}})} />
+						<RangeControl label="影の縦ずれ（px）" value={textShadowCfg.y} min={-60} max={60} onChange={y=>setAttributes({textShadow:{...textShadowCfg,y}})} />
+						<RangeControl label="影のぼかし（px）" value={textShadowCfg.blur} min={0} max={40} onChange={blur=>setAttributes({textShadow:{...textShadowCfg,blur}})} />
+					</>}
+				</PanelBody>
+				<PanelBody title="文字グラデーション" initialOpen={false}>
+					<ToggleControl label="文字にグラデーションを使う" checked={!!attributes.textGradient} onChange={enabled=>setAttributes({textGradient:enabled?gradientCfg:undefined})} />
+					{attributes.textGradient && <>
+						<PanelColorGradientSettings title="グラデーションの色" settings={[
+							{label:"開始色",colorValue:gradientCfg.start,onColorChange:(start?:string)=>setAttributes({textGradient:{...gradientCfg,start}})},
+							{label:"終了色",colorValue:gradientCfg.end,onColorChange:(end?:string)=>setAttributes({textGradient:{...gradientCfg,end}})},
+						]} />
+						<RangeControl label="グラデーションの角度（度）" value={gradientCfg.angle} min={0} max={360} onChange={angle=>setAttributes({textGradient:{...gradientCfg,angle}})} />
+					</>}
+				</PanelBody>
 				<PanelBody
 					title={__("Character animation", "block-collections")}
 					initialOpen={false}
@@ -1372,7 +1460,7 @@ export default function Edit({
 				>
 					<SelectControl
 						label={__("Animation type", "block-collections")}
-						value={charCfg?.pattern ?? ""}
+						value={animationType}
 						options={[
 							{ label: __("None", "block-collections"), value: "" },
 							{
@@ -1380,18 +1468,28 @@ export default function Edit({
 								value: "fade",
 							},
 							{ label: __("Rise up", "block-collections"), value: "rise" },
+							{ label: "連続横スクロール", value: "marquee", disabled: titleType !== "plaine" },
+							{ label: __("Continuous rotation", "block-collections"), value: "rotate", disabled: titleType !== "plaine" || !circleLayout.allowed },
 						]}
-						onChange={(value: string) =>
-							setCharAnime(
-								value ? { pattern: value as CharAnime["pattern"] } : null,
-							)
-						}
-						help={__(
-							"The text is split into characters when the page is displayed. Screen readers read the original text.",
-							"block-collections",
-						)}
+						onChange={(value: string) => setAnimationType(value as TitleAnimationType)}
+						help={animationType === "marquee" ? "文章を1回入力すると、表示幅に合わせて繰り返し配置します。内容は「設定 → タイトルの文字」で編集できます。" : animationType === "rotate"
+							? __("The title width determines the circle diameter. The title height automatically matches its width. Set text size with the normal title settings.", "block-collections")
+							: __("The text is split into characters when the page is displayed. Screen readers read the original text.", "block-collections")}
 					/>
-					{charCfg && (
+					{!circleLayout.allowed && <p role="status" className="itmar-circle-layout-help">{circleLayout.reason}{animationType === "rotate" ? " 設定は保持しています。条件を満たすと回転を再開します。" : ""}</p>}
+					{animationType === "rotate" && <>
+						<SelectControl label={__("Rotation direction", "block-collections")} value={rotationCfg.direction === "counterclockwise" ? "counterclockwise" : "clockwise"}
+							options={[{label:__("Clockwise","block-collections"),value:"clockwise"},{label:__("Counterclockwise","block-collections"),value:"counterclockwise"}]}
+							onChange={(direction)=>setAttributes({titleRotation:{...rotationCfg,direction:direction as TitleRotation["direction"]}})} />
+						<RangeControl label={__("Rotation period (seconds)","block-collections")} value={rotationCfg.duration} min={2} max={180} onChange={(duration)=>setAttributes({titleRotation:{...rotationCfg,duration}})} />
+					</>}
+					{animationType === "marquee" && <>
+						<SelectControl label="流れる方向" value={marqueeCfg.direction} options={[{label:"左へ",value:"left"},{label:"右へ",value:"right"}]} onChange={direction=>setAttributes({marquee:{...marqueeCfg,direction:direction as "left"|"right"}})} />
+						<RangeControl label="流れる速度（px/秒）" value={marqueeCfg.speed} min={10} max={400} onChange={speed=>setAttributes({marquee:{...marqueeCfg,speed}})} />
+						<RangeControl label="文章の間隔（px）" value={marqueeCfg.gap} min={0} max={400} onChange={gap=>setAttributes({marquee:{...marqueeCfg,gap}})} />
+						<ToggleControl label="マウスを重ねると一時停止" checked={marqueeCfg.pauseOnHover} onChange={pauseOnHover=>setAttributes({marquee:{...marqueeCfg,pauseOnHover}})} />
+					</>}
+					{(animationType === "fade" || animationType === "rise") && charCfg && (
 						<>
 							<SelectControl
 								label={__("Start when", "block-collections")}

@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Block Collections 2.0.9\n"
+"Project-Id-Version: Block Collections 2.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/block-"
 "collections\n"
 "POT-Creation-Date: 2026-10-14T03:05:19+02:00\n"
@@ -2986,3 +2986,70 @@ msgstr "クリックすると、選んだ言語でサイトを表示します。
 #: build/blocks/design-title/index.js:1
 msgid "Language to switch to"
 msgstr "切り替える言語"
+
+#: src/blocks/design-title/edit.tsx
+msgid "Circular text"
+msgstr "円周文字"
+
+#: src/blocks/design-title/edit.tsx
+msgid "Place text on a circle"
+msgstr "文字を円周に沿って配置"
+
+#: src/blocks/design-title/edit.tsx
+msgid "Edit the words in Title text. Use the existing typography settings for font, color and letter spacing. Circular text uses plain text; inline formatting and character animations are not applied."
+msgstr "内容は「タイトルの文字」で編集します。フォント・色・文字間隔は通常の設定を使います。円周文字には部分的な書式や文字ごとのアニメーションを適用しません。"
+
+#: src/blocks/design-title/edit.tsx
+msgid "Circle diameter (px)"
+msgstr "円の直径（px）"
+
+#: src/blocks/design-title/edit.tsx
+msgid "Mobile circle diameter (px)"
+msgstr "モバイルの円の直径（px）"
+
+#: src/blocks/design-title/edit.tsx
+msgid "Text radius (%)"
+msgstr "文字の半径（%）"
+
+#: src/blocks/design-title/edit.tsx
+msgid "Text start angle (degrees)"
+msgstr "文字の開始角度（度）"
+
+#: src/blocks/design-title/edit.tsx
+msgid "Circular font size (px)"
+msgstr "円周文字のサイズ（px）"
+
+#: src/blocks/design-title/edit.tsx
+msgid "Mobile circular font size (px)"
+msgstr "モバイルの円周文字のサイズ（px）"
+
+#: src/blocks/design-title/edit.tsx
+msgid "Text rotation"
+msgstr "文字の回転"
+
+#: src/blocks/design-title/edit.tsx
+msgid "Rotation period (seconds)"
+msgstr "回転の周期（秒）"
+
+#: src/blocks/design-title/edit.tsx
+msgid "Clockwise"
+msgstr "時計回り"
+
+#: src/blocks/design-title/edit.tsx
+msgid "Counterclockwise"
+msgstr "反時計回り"
+
+msgid "Set the containing Design Group width and height. The circle fits the smaller dimension. Use the normal title typography settings for text size; set rotation in Character animation."
+msgstr "親のDesign Groupで幅と高さを設定します。小さい方に合わせて円を描きます。文字サイズは通常のタイトル設定、回転は「文字アニメーション」で設定します。"
+
+msgid "Continuous rotation"
+msgstr "連続回転"
+
+msgid "Clip overflowing content"
+msgstr "はみ出す内容を隠す"
+
+msgid "Rotation direction"
+msgstr "回転方向"
+
+msgid "Continuous rotation places the text on a circle fitted to its Design Group. Set text size with the normal title settings."
+msgstr "親のDesign Groupの大きさに合わせて文字を円周に配置し、連続回転します。文字サイズは通常のタイトル設定で変更します。"

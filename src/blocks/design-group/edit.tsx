@@ -1,3 +1,7 @@
+import {ScrollMotionControls} from "./ScrollMotionControls";
+import {previewScrollMotion} from "./scrollMotion";
+import {refreshScrollMotion} from "./scrollMotionRuntime";
+import { normalizeBackgroundDisplay, type BackgroundDisplay, type GroupBackgroundImage } from "./backgroundImage";
 import { __ } from "@wordpress/i18n";
 import "./editor.scss";
 import { createGroupStyleCss } from "./StyleGroup";
@@ -20,6 +24,8 @@ import {
 	useBlockProps,
 	useInnerBlocksProps,
 	InspectorControls,
+	MediaUpload,
+	MediaUploadCheck,
 	BlockControls,
 	store as blockEditorStore,
 	__experimentalPanelColorGradientSettings as PanelColorGradientSettings,
@@ -203,6 +209,15 @@ export default function Edit(props: GroupEditProps) {
 
 	//モバイルの判定
 	const isMobile = useIsIframeMobile();
+	const background = attributes.backgroundImage;
+	const backgroundDisplay = normalizeBackgroundDisplay(isMobile ? {...background,...background?.mobile} : background);
+	const setBackgroundDisplay = (patch: BackgroundDisplay) => {
+		if (!background) return;
+		setAttributes({backgroundImage:isMobile
+			? {...background,mobile:{...backgroundDisplay,...patch}}
+			: {...background,...patch}});
+	};
+
 	//いま編集しているデバイス幅で非表示になっているか
 	const isHiddenNow = isMobile ? !!mobile_val?.hidden : !!default_val?.hidden;
 
@@ -251,6 +266,12 @@ export default function Edit(props: GroupEditProps) {
 
 	//ブロックの参照
 	const blockRef = useRef<HTMLDivElement | null>(null);
+	const scrollWasRegistered = useRef(false);
+	const [scrollPreview, setScrollPreview] = useState<number | null>(null);
+	const manualScrollPreview = !!props.isSelected && scrollPreview !== null;
+	useEffect(() => {
+		if (!props.isSelected) setScrollPreview(null);
+	}, [props.isSelected]);
 	const editorStyleClass = `itmar-group-editor-${clientId.replace(
 		/[^a-zA-Z0-9_-]/g,
 		"",
@@ -260,6 +281,39 @@ export default function Edit(props: GroupEditProps) {
 		`.${editorStyleClass}`,
 		true,
 	);
+	useEffect(() => {
+		const el = blockRef.current;
+		const motion = attributes.scrollMotion;
+		if (!el) return;
+		if (motion || attributes.scrollScene || scrollWasRegistered.current) {
+			refreshScrollMotion(el.ownerDocument, true);
+			scrollWasRegistered.current = !!(motion || attributes.scrollScene);
+		}
+		if (!motion || !manualScrollPreview) return;
+		const percent = scrollPreview!;
+		let restore: (() => void) | undefined;
+		let frame = 0;
+		const win = el.ownerDocument.defaultView!;
+		const apply = () => {
+			frame = 0;
+			restore?.();
+			restore = previewScrollMotion(el, motion, percent, isMobile);
+		};
+		const schedule = () => {
+			if (!frame) frame = win.requestAnimationFrame(apply);
+		};
+		const observer = new ResizeObserver(schedule);
+		observer.observe(el);
+		observer.observe(el.ownerDocument.body);
+		win.addEventListener("resize", schedule);
+		apply();
+		return () => {
+			observer.disconnect();
+			win.removeEventListener("resize", schedule);
+			if (frame) win.cancelAnimationFrame(frame);
+			restore?.();
+		};
+	}, [manualScrollPreview, attributes.scrollMotion, attributes.scrollScene, scrollPreview, isMobile, editorStyleCss]);
 	const swiperParallaxAttributes = parallax_obj
 		? {
 				[`data-swiper-parallax-${parallax_obj.type}`]: `${
@@ -280,6 +334,9 @@ export default function Edit(props: GroupEditProps) {
 	//blockPropsの参照
 	const blockProps = useBlockProps({
 		ref: blockRef,
+		"data-itmar-scroll-scene": attributes.scrollScene ? "true" : undefined,
+		"data-itmar-scroll-motion": attributes.scrollMotion ? JSON.stringify(attributes.scrollMotion) : undefined,
+		"data-itmar-scroll-preview": manualScrollPreview ? "true" : undefined,
 	});
 
 	//ブロックのインナースタイルを取得
@@ -955,6 +1012,31 @@ export default function Edit(props: GroupEditProps) {
 				)}
 			</InspectorControls>
 			<InspectorControls group="styles">
+				<PanelBody title="背景画像" initialOpen={false}>
+					<p>背景色・グラデーションの上に画像を重ねます。不透明度は背景画像だけに適用されます。</p>
+					<MediaUploadCheck>
+						<MediaUpload allowedTypes={["image"]} value={background?.media?.id}
+							onSelect={(media: {id:number;url:string;alt?:string})=>setAttributes({backgroundImage:{...background,media:{id:media.id,url:media.url,alt:media.alt||""}}})}
+							render={({open}: {open:()=>void})=><Button variant="secondary" onClick={open}>{background?.media?.url ? "背景画像を変更" : "背景画像を選択"}</Button>} />
+					</MediaUploadCheck>
+					{background?.media?.url && <>
+						<img src={background.media.url} alt="背景画像のプレビュー" style={{display:"block",maxWidth:"100%",maxHeight:140,marginTop:12}} />
+						<Button variant="tertiary" isDestructive onClick={()=>setAttributes({backgroundImage:undefined})}>背景画像を削除</Button>
+						{isMobile && <ToggleControl label="PCと共通の表示設定を使う" checked={!background.mobile} onChange={shared=>setAttributes({backgroundImage:{...background,mobile:shared?undefined:normalizeBackgroundDisplay(background)}})} />}
+						{(!isMobile || background.mobile) && <>
+							<SelectControl label={isMobile?"表示サイズ（モバイル）":"表示サイズ（PC）"} value={backgroundDisplay.size} options={[
+								{label:"領域を覆う（cover）",value:"cover"},{label:"画像全体を収める（contain）",value:"contain"},{label:"元のサイズ（auto）",value:"auto"},{label:"画像の幅を指定",value:"custom"},
+							]} onChange={size=>setBackgroundDisplay({size:size as BackgroundDisplay["size"]})} />
+							{backgroundDisplay.size==="custom" && <RangeControl label="背景画像の幅（px）" value={backgroundDisplay.width} min={16} max={3000} step={1} onChange={width=>setBackgroundDisplay({width})} />}
+							<SelectControl label="繰り返し" value={backgroundDisplay.repeat} options={[{label:"繰り返さない",value:"no-repeat"},{label:"縦横に繰り返す",value:"repeat"},{label:"横に繰り返す",value:"repeat-x"},{label:"縦に繰り返す",value:"repeat-y"}]} onChange={repeat=>setBackgroundDisplay({repeat:repeat as BackgroundDisplay["repeat"]})} />
+							<RangeControl label="背景画像の横位置（％）" value={backgroundDisplay.x} min={0} max={100} onChange={x=>setBackgroundDisplay({x})} />
+							<RangeControl label="背景画像の縦位置（％）" value={backgroundDisplay.y} min={0} max={100} onChange={y=>setBackgroundDisplay({y})} />
+							<RangeControl label="背景画像の不透明度" value={backgroundDisplay.opacity} min={0} max={1} step={0.05} onChange={opacity=>setBackgroundDisplay({opacity})} />
+						</>}
+						<p>背景画像は装飾として扱います。説明が必要な画像は画像ブロックを使ってください。</p>
+					</>}
+				</PanelBody>
+
 				<PanelBody
 					title={__("Dimensions", "block-collections")}
 					initialOpen={false}
@@ -1317,11 +1399,14 @@ export default function Edit(props: GroupEditProps) {
 						/>
 					</PanelBody>
 				)}
+				<ScrollMotionControls attributes={attributes} setAttributes={setAttributes} preview={scrollPreview} setPreview={setScrollPreview}/>
 				<PanelBody
 					title={__("Scroll", "block-collections")}
 					initialOpen={false}
 					className="form_design_ctrl"
 				>
+					<ToggleControl label={__("Clip overflowing content", "block-collections")} checked={!!attributes.clipContent}
+						onChange={(clipContent)=>setAttributes({clipContent, ...(clipContent ? {scrollInside:false}: {})})} />
 					<ToggleControl
 						label={__("Scroll inside", "block-collections")}
 						checked={!!scrollInside}

@@ -1,3 +1,4 @@
+import { groupBackgroundCss } from "./backgroundImage";
 import {
 	width_prm,
 	height_prm,
@@ -192,6 +193,7 @@ export const createGroupStyleCss = (
 		has_submenu,
 		zIndex,
 		scrollInside,
+		clipContent,
 		anime_prm,
 	} = attributes;
 
@@ -407,13 +409,14 @@ export const createGroupStyleCss = (
 	 */
 	const scrollCss = scrollInside
 		? "overflow-y: auto; overscroll-behavior: contain;"
-		: "";
+		: clipContent ? "overflow: hidden;" : "";
 
 	const defaultDirection = createDirectionCss(scope, default_val);
 	const mobileDirection = createDirectionCss(scope, mobile_val);
 	const animationCss = cssValueToString(anime_comp(anime_prm));
 
 	return `
+		${groupBackgroundCss(scope, attributes.backgroundImage)}
 		${scope} {
 			${!isAppear ? "display: none;" : ""}
 			${defaultFlex}

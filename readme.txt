@@ -3,7 +3,7 @@ Contributors: itmaroon
 Tags: block, Gutenberg, design, textbox, input
 Requires at least: 6.4
 Tested up to:      7.1
-Stable tag:        2.4.0
+Stable tag:        2.6.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 Requires PHP: 8.2.10
@@ -113,6 +113,21 @@ OR…
 12. Design Radio
 
 == Changelog ==
+= 2.6.0 =
+- Added: Design Group supports responsive background images with size, position and repeat settings.
+- Added: Design Group has scroll-linked movement, opacity and start/end scale controls, with scroll scenes, smoothing, reverse playback and mobile settings. The editor previews the effect using the same scroll engine as the front end.
+- Improved: scroll motion respects reduced-motion preferences, preserves authored transforms and avoids animating Post Pickup template prototypes. The runtime is loaded only when needed.
+- Added: Design Title supports circular text with continuous rotation, scrolling marquee text, text gradients, single or double outlines and text shadows.
+- Improved: continuous rotation is selected in the text animation controls. Circular text uses the title width and checks the available height of its parent Design Group; unavailable rotation settings are reset.
+- Fixed: compatibility with previously saved Design Title markup, including existing templates and template parts.
+- Improved: responsive positioning and layout handling in Design Group, and updated Japanese translations.
+
+= 2.5.0 =
+- Added: Design Title and Design Button, when the link type is "Archive", can narrow the archive down by a taxonomy and a term, chosen from a list. The link goes to the archive page filtered by that term (?terms=...), so a menu no longer needs a hand-written URL. Terms are saved by slug, so the link keeps working after a site move.
+- Fixed: a Design Title with an archive term could be marked invalid when the page was opened again in the editor, because the term was written at a position that depended on the order of editing. It is now written at a fixed position, the same as the pages already saved.
+- Improved: rebuilt with the latest shared packages (itmar-block-packages 3.4.0). No configuration changes are required.
+- Compatibility: the new setting is saved only when it is used, so blocks that are already saved are not affected.
+
 = 2.4.0 =
 - Added: Design Button now has a "Scroll to Top" link type. The button fades out while the page is at the top and fades in when the page can be scrolled up. Put it in a Design Group and set the group's position to fixed. It is always shown in the editor, and it respects the "reduce motion" setting of the visitor.
 - Added: Design Group has a new "Scale when target is hidden" setting (Scroll panel). While the target element (a CSS selector, for example the menu body's class) is scrolled out of view, the group is enlarged, and it returns to normal size when the target comes back. Scale, duration and origin can be set. Use it to make a fixed hamburger button stand out when the menu bar has scrolled away.
@@ -410,6 +425,12 @@ First public release
 
 
 == Upgrade Notice ==
+= 2.6.0 =
+Adds scroll-linked movement and scaling, background images, circular and marquee text, outlines and shadows. Existing settings remain supported. Check desktop and mobile layouts after updating, especially templates using animated titles or scroll scenes.
+
+= 2.5.0 =
+Rebuilt with the latest shared packages. No configuration changes are required.
+
 = 2.3.9 =
 Images with Fit Parent Element no longer disappear when the height is blank. New help text needs the translation files to be updated.
 

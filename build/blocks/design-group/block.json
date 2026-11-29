@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "itmar/design-group",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "title": "Design Group",
   "category": "design",
   "supports": {
@@ -27,6 +27,9 @@
     }
   },
   "attributes": {
+    "backgroundImage": {
+      "type": "object"
+    },
     "className": {
       "type": "string",
       "default": ""
@@ -282,7 +285,16 @@
     "scrollInside": {
       "type": "boolean"
     },
+    "clipContent": {
+      "type": "boolean"
+    },
     "scrollScale": {
+      "type": "object"
+    },
+    "scrollScene": {
+      "type": "boolean"
+    },
+    "scrollMotion": {
       "type": "object"
     }
   },

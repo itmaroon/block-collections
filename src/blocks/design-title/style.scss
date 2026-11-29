@@ -6,6 +6,27 @@
  */
 @use "../reset.scss" as reset;
 
+.wp-block-itmar-design-title.has-itmar-circle-text.has-itmar-circle-text[data-circle-state="ready"]:has(.itmar-title-circle) {
+	min-height: 0; flex-shrink: 0;
+	> .itmar-wrap, > a, > a > .itmar-wrap { width: 100%; height: 100%; }
+	> .itmar-wrap, > a > .itmar-wrap { display: grid; place-items: center; }
+	.itmar-circle-source {
+		position: absolute !important;
+		width: 1px !important; height: 1px !important;
+		padding: 0 !important; margin: -1px !important;
+		overflow: hidden !important; clip-path: inset(50%) !important;
+		white-space: nowrap !important; border: 0 !important;
+	}
+	.itmar-title-circle {
+		display: block; flex-shrink: 0;
+		overflow: visible; transform-origin: center;
+	}
+}
+@keyframes itmar-title-continuous-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-itmar-design-title .itmar-title-circle { animation: none !important; }
+}
+
 // ブロックの「タイポグラフィ」で指定した値は、外側の div に付く（フォントは has-◯◯-font-family のクラス、ほかは style 属性）。
 // 中の見出しは、テーマの見出しの規則（theme.json の h1〜h6）に負けず、それを引き継ぐ。指定されたものだけを引き継ぐので、指定しないものは、テーマのまま。
 .wp-block-itmar-design-title[class*="-font-family"] :is(h1, h2, h3, h4, h5, h6) {
@@ -314,7 +335,7 @@
  * 付いていないときは transition を切って、即座に初期状態へ戻す（スライドを離れたときの巻き戻し）。
  */
 // JS が分割を済ませるまで、保存された文字を見せない（分割の瞬間のちらつきを防ぐ）
-.wp-block-itmar-design-title[data-attributes*='"charAnime"']
+.wp-block-itmar-design-title[data-attributes*='"charAnime"']:is([data-attributes*='"pattern":"fade"'],[data-attributes*='"pattern":"rise"'])
 	:is(h1, h2, h3, h4, h5, h6, p):not(.itmar-char-anime) {
 	visibility: hidden;
 }
@@ -376,3 +397,15 @@
 		transition: none;
 	}
 }
+
+.wp-block-itmar-design-title.has-itmar-marquee {
+ min-width:0; max-width:100%;
+ .itmar-marquee-source {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;}
+ .itmar-title-marquee {width:100%;overflow:hidden;direction:ltr;}
+ .itmar-title-marquee[hidden] {display:none;}
+ .itmar-marquee-track {display:flex;width:max-content;will-change:transform;}
+ .itmar-marquee-segment {display:flex;align-items:baseline;flex-shrink:0;width:max-content;box-sizing:content-box;}
+ .itmar-marquee-item {display:block;flex-shrink:0;white-space:nowrap;line-height:inherit;}
+}
+
+.itmar-text-effect-defs {position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
