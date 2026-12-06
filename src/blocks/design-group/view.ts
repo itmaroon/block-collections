@@ -2,6 +2,7 @@ import {notifyScrollMotion} from "./scrollMotionLoader";
 import { __ } from "@wordpress/i18n";
 import { styleDataApply } from "itmar-block-packages/front";
 import { MOBILE_QUERY } from "../breakpoints";
+import { DEFAULT_LANG, currentViewLang, isLangMap } from "../design-title/langCore";
 
 import { createGroupStyleCss } from "./StyleGroup";
 import type { GroupAttributes } from "./types";
@@ -9,10 +10,43 @@ import type { GroupAttributes } from "./types";
 const MORE_ANIMATION_DURATION = 400;
 const MORE_HEIGHT_TRANSITION = `max-height ${MORE_ANIMATION_DURATION}ms ease`;
 
-const getMoreButtonLabel = (isExpanded: boolean): string =>
-	isExpanded
-		? __("Collapse...", "block-collections")
-		: __("See more...", "block-collections");
+/**
+ * 既定の言語以外のページで、もっと見るボタンに使う文字（既定の言語は、サイトの言語の翻訳 __() を使う）。
+ * ボタンのラベルに、その言語の文字が入っていれば、閉じているときの文字はそちらを優先する。
+ */
+const MORE_LABELS: Record<string, { more: string; less: string }> = {
+	EN: { more: "See more...", less: "Collapse..." },
+	ZH: { more: "查看更多...", less: "收起..." },
+	"ZH-TW": { more: "查看更多...", less: "收合..." },
+	KO: { more: "더 보기...", less: "접기..." },
+	FR: { more: "Voir plus...", less: "Réduire..." },
+	DE: { more: "Mehr anzeigen...", less: "Einklappen..." },
+	ES: { more: "Ver más...", less: "Contraer..." },
+};
+
+const getMoreButtonLabel = (
+	isExpanded: boolean,
+	button?: Element | null,
+): string => {
+	const lang = currentViewLang();
+	if (lang === DEFAULT_LANG) {
+		return isExpanded
+			? __("Collapse...", "block-collections")
+			: __("See more...", "block-collections");
+	}
+	if (!isExpanded && button) {
+		try {
+			const host = button.closest(".wp-block-itmar-design-button");
+			const attrs = JSON.parse(host?.getAttribute("data-attributes") || "{}");
+			const own = isLangMap(attrs.labelContent) ? attrs.labelContent[lang] : "";
+			if (own) return own;
+		} catch (e) {
+			//読めないときは、内蔵の文字
+		}
+	}
+	const labels = MORE_LABELS[lang] ?? MORE_LABELS.EN;
+	return isExpanded ? labels.less : labels.more;
+};
 
 //保存済み属性から、React非依存のスコープ付きCSSを適用
 styleDataApply(createGroupStyleCss, ".wp-block-itmar-design-group", {
@@ -242,7 +276,7 @@ jQuery(function ($) {
 				expand_flg = !expand_flg; // フラグを反転
 				const $target_p = $(this).closest(".group_contents").find("p");
 				setStyles($target_p, true); // スタイルを設定
-				const translatedLabel = getMoreButtonLabel(expand_flg);
+				const translatedLabel = getMoreButtonLabel(expand_flg, this);
 				$(this).text(translatedLabel);
 			});
 
@@ -253,7 +287,7 @@ jQuery(function ($) {
 			roMap.set(el, ro);
 
 			setStyles($element);
-			$button.text(getMoreButtonLabel(expand_flg));
+			$button.text(getMoreButtonLabel(expand_flg, $button[0]));
 		});
 	}
 

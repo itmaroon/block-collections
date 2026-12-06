@@ -467,6 +467,19 @@ export const createGroupStyleCss = (
 
 		${fitInnerHeightCss(default_val.height_val)}
 
+		${
+			/*
+			 * 「コンテナの配置」を縦に引き伸ばし（stretch）にしたとき。
+			 * align-self: stretch は、自分の高さが auto のときだけ効く。そして、引き伸ばされた枠の中身
+			 * （内側の要素と .group_contents）が、中身の高さのままだと、枠だけが伸びて、背景や中身の枠が伸びない。
+			 * なので、自分は auto、内側は 100% にする（上の fitInnerHeightCss の指定を上書きする）。
+			 */
+			default_val.outer_vertical === "stretch"
+				? `${scope} { height: auto; }
+					${scope} > div, ${contentSelector} { height: 100%; }`
+				: ""
+		}
+
 		${contentSelector} {
 			/* 角丸はブロックのサポート機能が外側（.wp-block-itmar-design-group）に付ける。影はこの内側の要素に付くので、角丸を引き継がないと、影が四角いままになる */
 			border-radius: inherit;

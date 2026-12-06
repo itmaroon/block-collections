@@ -3,7 +3,7 @@ Contributors: itmaroon
 Tags: block, Gutenberg, design, textbox, input
 Requires at least: 6.4
 Tested up to:      7.1
-Stable tag:        2.6.0
+Stable tag:        2.6.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 Requires PHP: 8.2.10
@@ -113,6 +113,11 @@ OR…
 12. Design Radio
 
 == Changelog ==
+= 2.6.1 =
+- Fixed: a Design Group whose container alignment is "stretch" now fills the height of its row. Previously only the outer wrapper was stretched while the inner elements stayed at their own height, so a frame (for example an excerpt box) did not match the taller neighbor.
+- Improved: the "Read more" button created by the paragraph "more" setting follows the page language. On non-Japanese pages it uses the language label of the Design Button, or the built-in text when none is set.
+- Improved: updated Japanese translations.
+
 = 2.6.0 =
 - Added: Design Group supports responsive background images with size, position and repeat settings.
 - Added: Design Group has scroll-linked movement, opacity and start/end scale controls, with scroll scenes, smoothing, reverse playback and mobile settings. The editor previews the effect using the same scroll engine as the front end.
@@ -425,6 +430,9 @@ First public release
 
 
 == Upgrade Notice ==
+= 2.6.1 =
+Fixes the height of stretched Design Groups and translates the Read more button on non-Japanese pages. Check rows that use "stretch" alignment after updating.
+
 = 2.6.0 =
 Adds scroll-linked movement and scaling, background images, circular and marquee text, outlines and shadows. Existing settings remain supported. Check desktop and mobile layouts after updating, especially templates using animated titles or scroll scenes.
 
