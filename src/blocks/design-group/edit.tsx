@@ -5,7 +5,7 @@ import { normalizeBackgroundDisplay, type BackgroundDisplay, type GroupBackgroun
 import { __ } from "@wordpress/i18n";
 import "./editor.scss";
 import { createGroupStyleCss } from "./StyleGroup";
-import { useSelect, dispatch } from "@wordpress/data";
+import { useSelect } from "@wordpress/data";
 import {
 	useElementStyleObject,
 	useIsIframeMobile,
@@ -67,17 +67,6 @@ interface BlockEditorSelectors {
 	getBlockAttributes: (clientId: string) => Record<string, unknown>;
 }
 
-interface NoticesActions {
-	createNotice: (
-		status: "error" | "warning" | "success" | "info",
-		content: string,
-		options?: {
-			type?: "default" | "snackbar";
-			isDismissible?: boolean;
-		},
-	) => unknown;
-}
-
 import { ReactComponent as ToFront } from "../../../assets/img/turn-up.svg";
 import { ReactComponent as ToBack } from "../../../assets/img/turn-down.svg";
 
@@ -104,26 +93,6 @@ const units = [
 
 //マージンとパディングは、親の幅に対する割合（%）を使える。マージンは負の値も使える。画像の上に本文を重ねるときなどに、左マージンを -60%、画像の右パディングを 60% のように指定する
 const unitsWithPercent = [...units, { value: "%", label: "%" }];
-
-function checkInnerGroupBlocks(blocks: BlockInstance[]): boolean {
-	for (const block of blocks) {
-		// itmar/design-group ブロックで is_menu が true の場合
-		if (
-			block.name === "itmar/design-group" &&
-			block.attributes.is_menu === true
-		) {
-			return true;
-		}
-
-		// インナーブロックがある場合、それらもチェック
-		if (block.innerBlocks && block.innerBlocks.length > 0) {
-			if (checkInnerGroupBlocks(block.innerBlocks)) {
-				return true;
-			}
-		}
-	}
-	return false;
-}
 
 function checkSubmenuBlocks(blocks: BlockInstance[] = []): boolean {
 	for (const block of blocks) {
@@ -257,6 +226,10 @@ export default function Edit(props: GroupEditProps) {
 		hamburgerVars.right = base === "right" ? val : "auto";
 	}
 	const backdropVars: Record<string, string> = {};
+	if (hamburger_style?.drawerSide && typeof zIndex === "number") {
+		hamburgerVars.zIndex = String(zIndex + 2);
+		backdropVars.zIndex = String(zIndex);
+	}
 	if (hamburger_style?.backdropColor)
 		backdropVars["--itmar-hamburger-backdrop"] = hamburger_style.backdropColor;
 	if (typeof hamburger_style?.backdropOpacity === "number")
@@ -334,6 +307,11 @@ export default function Edit(props: GroupEditProps) {
 	//blockPropsの参照
 	const blockProps = useBlockProps({
 		ref: blockRef,
+		// A modal inside a pattern must also raise its ancestor stacking contexts
+		// above sibling calendars. This editor-only marker is never serialized.
+		"data-itmar-editor-front-layer": isAppear &&
+			attributes.className?.split(/\s+/).includes("itmar-auth-modal")
+			? "true" : undefined,
 		"data-itmar-scroll-scene": attributes.scrollScene ? "true" : undefined,
 		"data-itmar-scroll-motion": attributes.scrollMotion ? JSON.stringify(attributes.scrollMotion) : undefined,
 		"data-itmar-scroll-preview": manualScrollPreview ? "true" : undefined,
@@ -401,15 +379,7 @@ export default function Edit(props: GroupEditProps) {
 	};
 	useDraggingMove(is_moveable, blockRef, activePosition, handlePositionChange);
 
-	//ブロックの監視（メニューに設定されているitmar/design-groupが存在するかのチェック
-
-	const isMenuBlockPresent = useSelect((select) => {
-		const { getBlocks } = select(
-			"core/block-editor",
-		) as unknown as BlockEditorSelectors;
-		const blocks = getBlocks();
-		return checkInnerGroupBlocks(blocks);
-	}, []);
+	// Each drawer has its own menuId, so navigation and filter drawers can coexist.
 
 	//ブロックの監視（サブメニューをもつデザインタイトルが含まれるか)
 	const isSubmenuInclude = useSelect(
@@ -657,26 +627,16 @@ export default function Edit(props: GroupEditProps) {
 					<ToggleControl
 						label={__("Is Menu", "block-collections")}
 						checked={is_menu}
-						onChange={(newVal) => {
-							if (!isMenuBlockPresent || is_menu) {
-								//他にメニューの設定があるブロックがないか、既にメニュー設定されている場合は更新
-								setAttributes({ is_menu: newVal });
-							} else {
-								(
-									dispatch("core/notices") as unknown as NoticesActions
-								).createNotice(
-									"error",
-									__(
-										"Only one group can be placed as a menu on each page.",
-										"itmar_guest_contact_block",
-									),
-									{ type: "snackbar", isDismissible: true },
-								);
-							}
-						}}
+						onChange={(newVal) => setAttributes({ is_menu: newVal })}
 					/>
 					{is_menu && !is_submenu && (
 						<>
+							<SelectControl label={__("Drawer side", "block-collections")}
+								value={hamburger_style?.drawerSide ?? "left"}
+								options={[{label: __("From the left", "block-collections"), value:"left"},{label: __("From the right", "block-collections"), value:"right"}]}
+								onChange={(value) => setAttributes({hamburger_style:{...(hamburger_style ?? {}),drawerSide:value === "right" ? "right" : undefined}})}
+							/>
+							<TextControl label={__("Menu button label", "block-collections")} value={hamburger_style?.buttonLabel ?? ""} onChange={(value)=>setAttributes({hamburger_style:{...(hamburger_style??{}),buttonLabel:value || undefined}})} />
 							<div className="itmar_title_type">
 								<RadioControl
 									label={__("Open by", "block-collections")}
@@ -1012,28 +972,28 @@ export default function Edit(props: GroupEditProps) {
 				)}
 			</InspectorControls>
 			<InspectorControls group="styles">
-				<PanelBody title="背景画像" initialOpen={false}>
-					<p>背景色・グラデーションの上に画像を重ねます。不透明度は背景画像だけに適用されます。</p>
+				<PanelBody title={__("Background image", "block-collections")} initialOpen={false}>
+					<p>{__("The image is layered over the background color or gradient. Opacity applies to the background image only.", "block-collections")}</p>
 					<MediaUploadCheck>
 						<MediaUpload allowedTypes={["image"]} value={background?.media?.id}
 							onSelect={(media: {id:number;url:string;alt?:string})=>setAttributes({backgroundImage:{...background,media:{id:media.id,url:media.url,alt:media.alt||""}}})}
-							render={({open}: {open:()=>void})=><Button variant="secondary" onClick={open}>{background?.media?.url ? "背景画像を変更" : "背景画像を選択"}</Button>} />
+							render={({open}: {open:()=>void})=><Button variant="secondary" onClick={open}>{background?.media?.url ? __("Change background image", "block-collections") : __("Select background image", "block-collections")}</Button>} />
 					</MediaUploadCheck>
 					{background?.media?.url && <>
-						<img src={background.media.url} alt="背景画像のプレビュー" style={{display:"block",maxWidth:"100%",maxHeight:140,marginTop:12}} />
-						<Button variant="tertiary" isDestructive onClick={()=>setAttributes({backgroundImage:undefined})}>背景画像を削除</Button>
-						{isMobile && <ToggleControl label="PCと共通の表示設定を使う" checked={!background.mobile} onChange={shared=>setAttributes({backgroundImage:{...background,mobile:shared?undefined:normalizeBackgroundDisplay(background)}})} />}
+						<img src={background.media.url} alt={__("Background image preview", "block-collections")} style={{display:"block",maxWidth:"100%",maxHeight:140,marginTop:12}} />
+						<Button variant="tertiary" isDestructive onClick={()=>setAttributes({backgroundImage:undefined})}>{__("Remove background image", "block-collections")}</Button>
+						{isMobile && <ToggleControl label={__("Use the same display settings as desktop", "block-collections")} checked={!background.mobile} onChange={shared=>setAttributes({backgroundImage:{...background,mobile:shared?undefined:normalizeBackgroundDisplay(background)}})} />}
 						{(!isMobile || background.mobile) && <>
-							<SelectControl label={isMobile?"表示サイズ（モバイル）":"表示サイズ（PC）"} value={backgroundDisplay.size} options={[
-								{label:"領域を覆う（cover）",value:"cover"},{label:"画像全体を収める（contain）",value:"contain"},{label:"元のサイズ（auto）",value:"auto"},{label:"画像の幅を指定",value:"custom"},
+							<SelectControl label={isMobile?__("Image size (mobile)", "block-collections"):__("Image size (desktop)", "block-collections")} value={backgroundDisplay.size} options={[
+								{label:__("Cover the area (cover)", "block-collections"),value:"cover"},{label:__("Fit the whole image (contain)", "block-collections"),value:"contain"},{label:__("Original size (auto)", "block-collections"),value:"auto"},{label:__("Set the image width", "block-collections"),value:"custom"},
 							]} onChange={size=>setBackgroundDisplay({size:size as BackgroundDisplay["size"]})} />
-							{backgroundDisplay.size==="custom" && <RangeControl label="背景画像の幅（px）" value={backgroundDisplay.width} min={16} max={3000} step={1} onChange={width=>setBackgroundDisplay({width})} />}
-							<SelectControl label="繰り返し" value={backgroundDisplay.repeat} options={[{label:"繰り返さない",value:"no-repeat"},{label:"縦横に繰り返す",value:"repeat"},{label:"横に繰り返す",value:"repeat-x"},{label:"縦に繰り返す",value:"repeat-y"}]} onChange={repeat=>setBackgroundDisplay({repeat:repeat as BackgroundDisplay["repeat"]})} />
-							<RangeControl label="背景画像の横位置（％）" value={backgroundDisplay.x} min={0} max={100} onChange={x=>setBackgroundDisplay({x})} />
-							<RangeControl label="背景画像の縦位置（％）" value={backgroundDisplay.y} min={0} max={100} onChange={y=>setBackgroundDisplay({y})} />
-							<RangeControl label="背景画像の不透明度" value={backgroundDisplay.opacity} min={0} max={1} step={0.05} onChange={opacity=>setBackgroundDisplay({opacity})} />
+							{backgroundDisplay.size==="custom" && <RangeControl label={__("Background image width (px)", "block-collections")} value={backgroundDisplay.width} min={16} max={3000} step={1} onChange={width=>setBackgroundDisplay({width})} />}
+							<SelectControl label={__("Repeat", "block-collections")} value={backgroundDisplay.repeat} options={[{label:__("No repeat", "block-collections"),value:"no-repeat"},{label:__("Repeat in both directions", "block-collections"),value:"repeat"},{label:__("Repeat horizontally", "block-collections"),value:"repeat-x"},{label:__("Repeat vertically", "block-collections"),value:"repeat-y"}]} onChange={repeat=>setBackgroundDisplay({repeat:repeat as BackgroundDisplay["repeat"]})} />
+							<RangeControl label={__("Background horizontal position (%)", "block-collections")} value={backgroundDisplay.x} min={0} max={100} onChange={x=>setBackgroundDisplay({x})} />
+							<RangeControl label={__("Background vertical position (%)", "block-collections")} value={backgroundDisplay.y} min={0} max={100} onChange={y=>setBackgroundDisplay({y})} />
+							<RangeControl label={__("Background image opacity", "block-collections")} value={backgroundDisplay.opacity} min={0} max={1} step={0.05} onChange={opacity=>setBackgroundDisplay({opacity})} />
 						</>}
-						<p>背景画像は装飾として扱います。説明が必要な画像は画像ブロックを使ってください。</p>
+						<p>{__("The background image is treated as decoration. Use an Image block for images that need a description.", "block-collections")}</p>
 					</>}
 				</PanelBody>
 
@@ -1418,6 +1378,15 @@ export default function Edit(props: GroupEditProps) {
 							setAttributes({ scrollInside: newVal ? true : undefined })
 						}
 					/>
+					{scrollInside && <SelectControl
+						label={__("Scrollbar", "block-collections")}
+						value={attributes.scrollbarStyle ?? "auto"}
+						options={[
+							{label: __("Standard", "block-collections"), value: "auto"},
+							{label: __("Thin", "block-collections"), value: "thin"},
+						]}
+						onChange={(value: string) => setAttributes({scrollbarStyle: value === "thin" ? "thin" : undefined})}
+					/>}
 					<ToggleControl
 						label={__("Scale when target is hidden", "block-collections")}
 						checked={scrollScale !== undefined}
@@ -1470,7 +1439,7 @@ export default function Edit(props: GroupEditProps) {
 									})
 								}
 							/>
-							<SelectControl
+							<SelectControl<string>
 								label={__("Scale origin", "block-collections")}
 								value={scrollScale.origin ?? "center"}
 								options={[

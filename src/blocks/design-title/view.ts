@@ -1,4 +1,5 @@
 import { initTextEffects } from "./textEffects";
+import { renderLoginLabel } from "./loginLabel";
 import { initMarqueeTitles } from "./marquee";
 import { __ } from "@wordpress/i18n";
 import { initCircleTitles } from "./circleText";
@@ -146,6 +147,7 @@ const SUBMENU_OPEN_CLASS = "visible";
 /** アコーディオンの高さ。CSSの max-height は固定値しか書けず、中身が
  *  それを超えると（overflow:hidden で）切れてしまう。実測値を入れて過不足をなくす。 */
 const setAccordionHeight = (submenu: HTMLElement, open: boolean): void => {
+	if (!submenu.classList.contains("mobile_virtical")) return;
 	if (open) submenu.style.maxHeight = `${submenu.scrollHeight}px`;
 	else submenu.style.removeProperty("max-height");
 };
@@ -472,8 +474,16 @@ jQuery(function ($) {
 			fetchSiteInfo();
 		}
 		//ログインユーザーの読込
-		let isLogin = false;
-		if ($(".itmar_user_title").length) {
+		let isLogin = Boolean(itmar_option.isLoggedIn);
+		const $loginButtons = $('[id="itmar_logon_btn"]');
+		const renderLoginButtons = () => $loginButtons.each(function () {
+			renderLoginLabel(this, isLogin, {
+				login: __("Login", "block-collections"),
+				logout: __("Logout", "block-collections"),
+			});
+		});
+		renderLoginButtons();
+		if ($(".itmar_user_title").length || $loginButtons.length) {
 			// '.itmar_site_title' クラスを持つ要素が読み込まれたときの処理
 			const fetchUserName = async () => {
 				try {
@@ -483,14 +493,7 @@ jQuery(function ($) {
 
 					isLogin = Boolean(res.is_logged_in); //ログイン状態の捕捉
 					//ボタンの表示切替
-					const $btn_div = $("#itmar_logon_btn"); // 該当のdivを取得
-					const html = $btn_div.html() ?? ""; // 現在のHTMLを取得
-					const parts = html.split(/<br\s*\/?>/i); // <br> で分割（正規表現で <br> や <br /> に対応）
-					if (!isLogin) {
-						$btn_div.html(parts[0]); // ログイン時は前半だけ
-					} else {
-						$btn_div.html(parts[1]); // 未ログイン時は後半だけ
-					}
+					renderLoginButtons();
 
 					const name = res.is_logged_in
 						? res.display_name ?? ""
@@ -520,7 +523,14 @@ jQuery(function ($) {
 		});
 
 		//ログアウト・ログインの処理
-		$("#itmar_logon_btn").on("click", async function () {
+		$loginButtons.on("keydown", function (event) {
+			if (event.key === "Enter" || event.key === " ") {
+				event.preventDefault();
+				$(this).trigger("click");
+			}
+		});
+		$loginButtons.on("click", async function (event) {
+			event.preventDefault();
 			if (isLogin) {
 				// EC連携時はサーバー側に保存したIDトークンでShopifyログアウトURLを生成する。
 				const headlessShopId = $(".wp-block-itmar-product-block").data(
@@ -547,7 +557,11 @@ jQuery(function ($) {
 					window.location.href = itmar_block_option.logout_base_url;
 				}
 			} else {
-				const loginUrl = String($("#itmar_logon_btn").data("logon_url") ?? "");
+				const loginUrl = String($(this).data("logon_url") ?? "");
+				if (loginUrl.startsWith('#')) {
+					const modal = document.getElementById(loginUrl.slice(1));
+					if (modal && !modal.dispatchEvent(new CustomEvent('itmar:open-auth-modal', { bubbles: true, cancelable: true }))) return;
+				}
 				const pattern = new RegExp(
 					`^${"[home_url]".replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/?$`,
 				);

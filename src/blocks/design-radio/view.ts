@@ -67,7 +67,7 @@ jQuery(function ($) {
 			const checkElm = $(this).closest(".wp-block-itmar-design-radio");
 			const inputName = String(checkElm.data("input_name") ?? "");
 			checkElm
-				.find(`input[name="${inputName}"]:checked`)
+				.find<HTMLInputElement>(`input[name="${inputName}"]:checked`)
 				.prop("checked", false)
 				.each(function (this: HTMLInputElement) {
 					//changeイベントをJavaScriptでも捕捉できるようにする

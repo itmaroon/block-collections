@@ -285,6 +285,10 @@
 		"scrollInside": {
 			"type": "boolean"
 		},
+		"scrollbarStyle": {
+			"type": "string",
+			"enum": ["thin"]
+		},
 		"clipContent": {
 			"type": "boolean"
 		},

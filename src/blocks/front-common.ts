@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { StretchInfo } from "./design-button/types";
 
 export const normalizeGroupLayout = (layout: any = {}) => ({
 	...layout,
@@ -102,198 +103,80 @@ export const setSelectValue = (
 	});
 };
 
-//アコーデオンストレッチのアニメーション関数
-const stretchAccordionStateMap = new WeakMap();
+//アコーディオンの開閉。開始時点の高さから動かし、開いた後はコンテンツの高さに追従させる。
+interface StretchAccordionState {
+	naturalStyle: { height: string; paddingTop: string; paddingBottom: string; overflow: string; transition: string };
+	finish?: () => void;
+}
+const stretchAccordionStateMap = new WeakMap<HTMLElement, StretchAccordionState>();
 
-export function applyStretchAccordion(el, isOpen) {
+export function applyStretchAccordion(el: HTMLElement | null | undefined, isOpen: boolean): () => void {
 	if (!el) return () => {};
 
-	let state = stretchAccordionStateMap.get(el);
+	const { style } = el;
+	const previous = stretchAccordionStateMap.get(el);
+	const current = window.getComputedStyle(el);
+	const from = { height: current.height, paddingTop: current.paddingTop, paddingBottom: current.paddingBottom };
+	previous?.finish?.();
 
-	if (!state) {
-		state = {
-			prevIsOpen: null,
-			naturalHeight: 0,
-			naturalPadding: {
-				top: "",
-				bottom: "",
-			},
-			isAnimating: false,
-			currentTransitionEnd: null,
-		};
-
-		stretchAccordionStateMap.set(el, state);
-	}
-
-	const isFirstTime = state.prevIsOpen === null;
-	state.prevIsOpen = isOpen;
-
-	if (state.currentTransitionEnd) {
-		el.removeEventListener("transitionend", state.currentTransitionEnd);
-		state.currentTransitionEnd = null;
-	}
-
-	const saveNaturalState = () => {
-		const computedStyle = window.getComputedStyle(el);
-
-		state.naturalHeight = el.offsetHeight || el.scrollHeight;
-		state.naturalPadding = {
-			top: el.style.paddingTop || computedStyle.paddingTop,
-			bottom: el.style.paddingBottom || computedStyle.paddingBottom,
-		};
+	//閉じたグループが複製されると（投稿一覧のカードなど）、閉じた状態のスタイルまで写る。
+	//開いたときの元のスタイルは属性にも残しておき、複製先ではそこから戻す
+	const state: StretchAccordionState = previous ?? {
+		naturalStyle: el.dataset.stretchNatural
+			? JSON.parse(el.dataset.stretchNatural)
+			: {
+					height: style.height,
+					paddingTop: style.paddingTop,
+					paddingBottom: style.paddingBottom,
+					overflow: style.overflow,
+					transition: style.transition,
+				},
 	};
+	el.dataset.stretchNatural = JSON.stringify(state.naturalStyle);
+	stretchAccordionStateMap.set(el, state);
 
-	const closeImmediately = () => {
-		el.style.overflow = "hidden";
-		el.style.transition = "none";
-		el.style.height = "0px";
-		el.style.paddingTop = "0px";
-		el.style.paddingBottom = "0px";
-		state.isAnimating = false;
-	};
-
-	const closeWithAnimation = () => {
-		state.isAnimating = true;
-
-		el.style.overflow = "hidden";
-		el.style.transition = "none";
-		el.style.height = `${state.naturalHeight}px`;
-
-		void el.offsetHeight;
-
-		el.style.transition = "height 0.8s ease, padding 0.8s ease";
-		el.style.height = "0px";
-		el.style.paddingTop = "0px";
-		el.style.paddingBottom = "0px";
-
-		const onEnd = (event) => {
-			if (event.target !== el || event.propertyName !== "height") return;
-
-			el.removeEventListener("transitionend", onEnd);
-			state.currentTransitionEnd = null;
-			state.isAnimating = false;
-		};
-
-		state.currentTransitionEnd = onEnd;
-		el.addEventListener("transitionend", onEnd);
-	};
-
-	const openWithAnimation = () => {
-		state.isAnimating = true;
-
-		const openHeight = state.naturalHeight || el.scrollHeight;
-
-		el.style.overflow = "hidden";
-		el.style.transition = "none";
-		el.style.height = "0px";
-		el.style.paddingTop = "0px";
-		el.style.paddingBottom = "0px";
-
-		void el.offsetHeight;
-
-		el.style.transition = "height 0.8s ease, padding 0.8s ease";
-		el.style.height = `${openHeight}px`;
-		el.style.paddingTop = state.naturalPadding.top;
-		el.style.paddingBottom = state.naturalPadding.bottom;
-
-		const onEnd = (event) => {
-			if (event.target !== el || event.propertyName !== "height") return;
-
-			el.style.height = "";
-			el.style.overflow = "";
-			el.style.transition = "";
-			el.style.paddingTop = state.naturalPadding.top;
-			el.style.paddingBottom = state.naturalPadding.bottom;
-
-			el.removeEventListener("transitionend", onEnd);
-			state.currentTransitionEnd = null;
-			state.isAnimating = false;
-		};
-
-		state.currentTransitionEnd = onEnd;
-		el.addEventListener("transitionend", onEnd);
-	};
-
-	if (isOpen) {
-		if (!isFirstTime) {
-			openWithAnimation();
+	const closed = { height: "0px", paddingTop: "0px", paddingBottom: "0px" };
+	const settle = () => {
+		Object.assign(style, state.naturalStyle);
+		if (!isOpen) {
+			Object.assign(style, closed, { overflow: "hidden", transition: "none" });
 		}
-
+	};
+	if (!previous || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		settle();
 		return () => {};
 	}
 
-	if (state.isAnimating) return () => {};
+	// Remove the temporary dimensions before measuring. The table may have changed while collapsed.
+	Object.assign(style, state.naturalStyle, { transition: "none" });
+	const natural = window.getComputedStyle(el);
+	const to = isOpen
+		? { height: natural.height, paddingTop: natural.paddingTop, paddingBottom: natural.paddingBottom }
+		: closed;
+	Object.assign(style, from, { overflow: "hidden" });
+	void el.offsetHeight;
 
-	const applyClose = () => {
-		saveNaturalState();
-		isFirstTime ? closeImmediately() : closeWithAnimation();
+	const duration = 800;
+	const onEnd = (event: TransitionEvent) => {
+		if (event.target === el && event.propertyName === "height") finish();
 	};
-
-	const applyCloseWhenStyleReady = () => {
-		if (
-			el.style.paddingTop ||
-			window.getComputedStyle(el).paddingTop !== "0px"
-		) {
-			applyClose();
-			return;
-		}
-
-		let applied = false;
-
-		const mutObserver = new MutationObserver(() => {
-			if (applied) return;
-
-			applied = true;
-			mutObserver.disconnect();
-			applyClose();
-		});
-
-		mutObserver.observe(el, {
-			attributes: true,
-			attributeFilter: ["style"],
-		});
-
-		requestAnimationFrame(() =>
-			requestAnimationFrame(() => {
-				if (!applied) {
-					applied = true;
-					mutObserver.disconnect();
-					applyClose();
-				}
-			}),
-		);
+	const timer = window.setTimeout(() => finish(), duration + 50);
+	const finish = () => {
+		if (state.finish !== finish) return;
+		window.clearTimeout(timer);
+		el.removeEventListener("transitionend", onEnd);
+		state.finish = undefined;
+		settle();
 	};
-
-	let resizeObserver;
-
-	if (el.offsetHeight > 0) {
-		applyCloseWhenStyleReady();
-	} else {
-		let hasTriggered = false;
-
-		resizeObserver = new ResizeObserver(() => {
-			if (el.offsetHeight > 0 && !hasTriggered) {
-				hasTriggered = true;
-				resizeObserver.disconnect();
-				applyCloseWhenStyleReady();
-			}
-		});
-
-		resizeObserver.observe(el);
-	}
-
-	return () => {
-		resizeObserver?.disconnect();
-
-		if (state.currentTransitionEnd) {
-			el.removeEventListener("transitionend", state.currentTransitionEnd);
-			state.currentTransitionEnd = null;
-		}
-	};
+	state.finish = finish;
+	el.addEventListener("transitionend", onEnd);
+	Object.assign(style, to, { transition: `height ${duration}ms ease, padding ${duration}ms ease` });
+	return finish;
 }
 
+
 //ストレッチ型のボタンに付記する矢印
-export const createStretchPseudoCss = (stretchInfo) => {
+export const createStretchPseudoCss = (stretchInfo: Pick<StretchInfo, "isOpen" | "arrowSize">): string => {
 	const rotate = stretchInfo.isOpen ? "-45deg" : "135deg";
 	const arrowSize = stretchInfo.arrowSize || "20px"; // "20px"
 

@@ -3,7 +3,7 @@ Contributors: itmaroon
 Tags: block, Gutenberg, design, textbox, input
 Requires at least: 6.4
 Tested up to:      7.1
-Stable tag:        2.6.1
+Stable tag:        2.7.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 Requires PHP: 8.2.10
@@ -113,6 +113,19 @@ OR…
 12. Design Radio
 
 == Changelog ==
+= 2.7.0 =
+- Added: Design Title has a new "Frame" style with four types (Cross Lines, Arch, Flag, Corner Squares). Line color, width and length, and the accent color, size and position can be adjusted.
+- Added: the drawer menu of Design Group can slide in from the left or the right, and the menu button can have its own label for screen readers.
+- Added: more than one menu group (for example a navigation drawer and a filter drawer) can now be placed on the same page.
+- Added: Design Group has a "Thin" scrollbar option for groups that scroll inside.
+- Added: the mobile submenu of Design Title can be shown as a dropdown that overlays the content below.
+- Improved: the login / logout button keeps its styled heading, falls back to built-in text when a label is empty, works with the keyboard, and can open a login modal on the same page when Form Send Blocks provides one.
+- Improved: when two or more buttons open and close the same target, their labels and arrows stay in sync, and the animation follows the current content height and respects the "reduce motion" setting.
+- Improved: a modal brought to the front in the editor is no longer hidden behind neighboring blocks.
+- Fixed: the block style of Design Title could stop changing after its settings were rewritten from outside the block (for example by a block that copies styles between headings).
+- Fixed: the close button of the drawer menu could be hidden behind titles inside the panel.
+- Improved: updated Japanese translations.
+
 = 2.6.1 =
 - Fixed: a Design Group whose container alignment is "stretch" now fills the height of its row. Previously only the outer wrapper was stretched while the inner elements stayed at their own height, so a frame (for example an excerpt box) did not match the taller neighbor.
 - Improved: the "Read more" button created by the paragraph "more" setting follows the page language. On non-Japanese pages it uses the language label of the Design Button, or the built-in text when none is set.
@@ -430,6 +443,9 @@ First public release
 
 
 == Upgrade Notice ==
+= 2.7.0 =
+Adds the Frame title style, right-side drawers, multiple menus per page and a dropdown mobile submenu. Existing settings remain supported. Check your drawer menus, login buttons and accordion buttons after updating.
+
 = 2.6.1 =
 Fixes the height of stretched Design Groups and translates the Read more button on non-Japanese pages. Check rows that use "stretch" alignment after updating.
 

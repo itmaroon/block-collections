@@ -16,6 +16,7 @@ import { createHeadingSizeCss } from "./headingSize";
 import { normalizeTitleRotation } from "./titleRotation";
 import { getTitleAnimationType } from "./titleAnimation";
 import { completeOptionStyle } from "./optionStyleDefaults";
+import { createFrameCss } from "./frame";
 import { currentViewLang, textForLang } from "./langCore";
 
 type PositionKey =
@@ -279,6 +280,10 @@ const createOptionStyleCss = (
 					: ""
 			}
 		`;
+	}
+
+	if (classes.includes("is-style-frame")) {
+		return createFrameCss(optionStyle, scope);
 	}
 
 	if (!classes.includes("is-style-sub_copy")) return "";

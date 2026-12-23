@@ -87,7 +87,7 @@ jQuery(function ($) {
 			//プレイスフォルダを非表示
 			select.children("div").children("span").addClass("hide");
 			//option要素の選択
-			const option_slug = select.find('option[id="' + id + '"]');
+			const option_slug = select.find<HTMLOptionElement>('option[id="' + id + '"]');
 			option_slug.each(function (this: HTMLOptionElement) {
 				$(this).prop("selected", true).change();
 			});
@@ -148,7 +148,7 @@ jQuery(function ($) {
 			//選択解除されたli要素
 			let liInSelect: JQuery<HTMLElement> | null = null;
 			//li要素の付け直し
-			select.find("option:not(:selected)").each(function (this: HTMLOptionElement) {
+			select.find<HTMLOptionElement>("option:not(:selected)").each(function (this: HTMLOptionElement) {
 				if ($(this).attr("id") === id) {
 					//選択解除されたオプションであるかどうか
 					//アニメーションの対象として確保

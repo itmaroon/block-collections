@@ -17,6 +17,7 @@ export type TableCellTag = "td" | "th";
 export type LangText = string | Record<string, string>;
 
 export interface TableCell {
+	attributes?: Record<string, unknown>;
 	content?: LangText;
 	tag?: TableCellTag;
 	style?: CSSProperties;

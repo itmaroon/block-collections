@@ -80,6 +80,7 @@ import {
 } from "@wordpress/block-editor";
 
 import "./editor.scss";
+import { decideStyleChange } from "./styleChange";
 import {
 	CHAR_ANIME_DEFAULT,
 	charAnimeVars,
@@ -96,8 +97,10 @@ import {
 import {
 	circleMarkerDefaults,
 	completeOptionStyle,
+	frameDefaults,
 	subCopyDefaults,
 } from "./optionStyleDefaults";
+import { frameTypeDefaults, type FrameType } from "./frame";
 import { useEffect, useMemo, useRef, useState } from "@wordpress/element";
 import { useSelect, useDispatch } from "@wordpress/data";
 import { toStyleRecord } from "../front-common";
@@ -272,6 +275,7 @@ export default function Edit({
 	attributes,
 	setAttributes,
 	clientId,
+	isSelected,
 }: TitleEditProps) {
 	const {
 		headingContent,
@@ -439,6 +443,8 @@ export default function Edit({
 	const [localOptionStyle, setLocalOptionStyle] = useState<TitleOptionStyle>(
 		optionStyle ?? {},
 	);
+	//このブロックが最後に書いた（または取り込んだ）optionStyle
+	const syncedOptionRef = useRef(JSON.stringify(optionStyle ?? {}));
 
 	// localOptionStyle の変更があるたびに setAttributes を呼び出す
 	useEffect(() => {
@@ -472,9 +478,21 @@ export default function Edit({
 
 		// 値が変わらないときは書き込まない（開いただけで「変更あり」にしない）
 		if (JSON.stringify(setOption) !== JSON.stringify(optionStyle ?? {})) {
+			syncedOptionRef.current = JSON.stringify(setOption);
 			setAttributes({ optionStyle: setOption });
 		}
 	}, [localOptionStyle]);
+
+	//外から書き換えられた optionStyle（マークダウンブロックの写し、元に戻す操作など）を取り込む。
+	//取り込まないと、次の操作で古い設定を書き戻してしまう
+	useEffect(() => {
+		const incoming = JSON.stringify(optionStyle ?? {});
+		if (incoming === syncedOptionRef.current) return;
+		syncedOptionRef.current = incoming;
+		if (incoming !== JSON.stringify(localOptionStyle)) {
+			setLocalOptionStyle(optionStyle ?? {});
+		}
+	}, [optionStyle]);
 
 	// titleTypeの変更があるたびに titleの内容を変える
 	const [siteTitle, setSiteTitle] = useState("");
@@ -534,6 +552,11 @@ export default function Edit({
 		}
 	}, [titleType, userFormat, freeStrFormat, decimal]);
 
+	const frameType: FrameType =
+		optionStyle?.frameType in frameTypeDefaults
+			? (optionStyle.frameType as FrameType)
+			: "cross";
+
 	//スタイル変更時のデフォルト再設定
 	const execHandle = () => {
 		let reset_style;
@@ -541,6 +564,8 @@ export default function Edit({
 			reset_style = circleMarkerDefaults();
 		} else if (className?.split(" ").includes("is-style-sub_copy")) {
 			reset_style = subCopyDefaults();
+		} else if (className?.split(" ").includes("is-style-frame")) {
+			reset_style = frameDefaults();
 		} else {
 			reset_style = {};
 		}
@@ -593,26 +618,20 @@ export default function Edit({
 				setIsCancelFlg(false);
 				return;
 			}
-			//itmar_filter_titleがクラス名に含まれていればモーダルは表示しない
-			if (
-				className?.includes("itmar_filter_title") ||
-				className?.includes("itmar_design_crumbs")
-			) {
+			const action = decideStyleChange(
+				prevClassRef.current,
+				className,
+				optionStyle,
+				!!isSelected,
+			);
+			if (action === "reset") {
 				execHandle();
-				return;
+			} else if (action === "confirm") {
+				//確認ダイアログの表示
+				setIsChangeModalOpen(true);
+			} else {
+				prevClassRef.current = className ?? null;
 			}
-			//デフォルトスタイルの時は初期化実行
-			if (
-				prevClassRef.current?.includes("is-style-default") ||
-				!prevClassRef.current?.includes("is-style")
-			) {
-				execHandle();
-				return;
-			}
-			//確認待ちフラグをオン
-			//setAttributes({ isIdle: true });
-			//確認ダイアログの表示
-			setIsChangeModalOpen(true);
 		} else {
 			prevClassRef.current = className ?? null;
 			//最初からスタイルのクラスが付いていて、optionStyle の初期化が済んでいないブロックを補う
@@ -981,7 +1000,7 @@ export default function Edit({
 		}
 		return undefined;
 	}, [clientId]);
-	const [circleLayout, setCircleLayout] = useState<CircleLayout>({allowed:false, reason:"連続回転を選ぶには、Design Groupの高さとDesign Titleの幅％を指定してください。", width:0, height:0});
+	const [circleLayout, setCircleLayout] = useState<CircleLayout>({allowed:false, reason:__("To choose continuous rotation, set the Design Group height and the Design Title width in %.", "block-collections"), width:0, height:0});
 	const animationType = getTitleAnimationType(attributes);
 	const circleWidth = (isMobile ? attributes.mobile_val : attributes.default_val)?.width;
 	useEffect(() => {
@@ -1363,6 +1382,10 @@ export default function Edit({
 									}
 									options={[
 										{
+											label: __("Dropdown (overlay below)", "block-collections"),
+											value: "dropdown",
+										},
+										{
 											label: __(
 												"Accordion (expand below)",
 												"block-collections",
@@ -1377,7 +1400,7 @@ export default function Edit({
 									onChange={(newVal) =>
 										setAttributes({
 											mobile_submenu:
-												newVal === "horizen" ? "horizen" : "virtical",
+												newVal === "dropdown" ? "dropdown" : newVal === "horizen" ? "horizen" : "virtical",
 										})
 									}
 								/>
@@ -1424,33 +1447,33 @@ export default function Edit({
 						/>
 					)}
 				</PanelBody>
-				<PanelBody title="文字の縁取り・影" initialOpen={false}>
-					<ToggleControl label="文字の縁取りを使う" checked={!!attributes.textOutline} onChange={enabled=>setAttributes({textOutline:enabled?outlineCfg:undefined})} />
+				<PanelBody title={__("Text outline and shadow", "block-collections")} initialOpen={false}>
+					<ToggleControl label={__("Use text outline", "block-collections")} checked={!!attributes.textOutline} onChange={enabled=>setAttributes({textOutline:enabled?outlineCfg:undefined})} />
 					{attributes.textOutline && <>
-						<PanelColorGradientSettings title="縁取りの色" settings={[{label:"内側の縁の色",colorValue:outlineCfg.color,onColorChange:(color?:string)=>setAttributes({textOutline:{...outlineCfg,color}})}]} />
-						<RangeControl label="縁の太さ（文字サイズ比％）" help="2％なら文字サイズ100pxで約2pxの外縁になります。文字サイズの変更に追従します。" value={outlineCfg.width*100} min={0} max={15} step={0.1} onChange={width=>setAttributes({textOutline:{...outlineCfg,width:(width??2)/100}})} />
-						<ToggleControl label="二重の縁取りを使う" checked={!!outlineCfg.outer} onChange={enabled=>setAttributes({textOutline:{...outlineCfg,outer:enabled?{color:"#5160e7",width:.008}:undefined}})} />
+						<PanelColorGradientSettings title={__("Outline color", "block-collections")} settings={[{label:__("Inner outline color", "block-collections"),colorValue:outlineCfg.color,onColorChange:(color?:string)=>setAttributes({textOutline:{...outlineCfg,color}})}]} />
+						<RangeControl label={__("Outline width (% of font size)", "block-collections")} help={__("At 2%, a 100px font gets an outline of about 2px. It follows changes of the font size.", "block-collections")} value={outlineCfg.width*100} min={0} max={15} step={0.1} onChange={width=>setAttributes({textOutline:{...outlineCfg,width:(width??2)/100}})} />
+						<ToggleControl label={__("Use a double outline", "block-collections")} checked={!!outlineCfg.outer} onChange={enabled=>setAttributes({textOutline:{...outlineCfg,outer:enabled?{color:"#5160e7",width:.008}:undefined}})} />
 						{outlineCfg.outer && <>
-							<PanelColorGradientSettings title="外側の縁取りの色" settings={[{label:"外側の縁の色",colorValue:outlineCfg.outer.color,onColorChange:(color?:string)=>setAttributes({textOutline:{...outlineCfg,outer:{...outlineCfg.outer,color}}})}]} />
-							<RangeControl label="外側の縁の太さ（文字サイズ比％）" value={outlineCfg.outer.width*100} min={0} max={10} step={0.1} onChange={width=>setAttributes({textOutline:{...outlineCfg,outer:{...outlineCfg.outer,width:(width??.8)/100}}})} />
+							<PanelColorGradientSettings title={__("Outer outline color setting", "block-collections")} settings={[{label:__("Outer outline color", "block-collections"),colorValue:outlineCfg.outer.color,onColorChange:(color?:string)=>setAttributes({textOutline:{...outlineCfg,outer:{...outlineCfg.outer,color}}})}]} />
+							<RangeControl label={__("Outer outline width (% of font size)", "block-collections")} value={outlineCfg.outer.width*100} min={0} max={10} step={0.1} onChange={width=>setAttributes({textOutline:{...outlineCfg,outer:{...outlineCfg.outer,width:(width??.8)/100}}})} />
 						</>}
 					</>}
-					<ToggleControl label="文字の影を使う" checked={!!attributes.textShadow} onChange={enabled=>setAttributes({textShadow:enabled?textShadowCfg:undefined})} />
+					<ToggleControl label={__("Use text shadow", "block-collections")} checked={!!attributes.textShadow} onChange={enabled=>setAttributes({textShadow:enabled?textShadowCfg:undefined})} />
 					{attributes.textShadow && <>
-						<PanelColorGradientSettings title="文字の影の色" settings={[{label:"影の色",colorValue:textShadowCfg.color,onColorChange:(color?:string)=>setAttributes({textShadow:{...textShadowCfg,color}})}]} />
-						<RangeControl label="影の横ずれ（px）" value={textShadowCfg.x} min={-60} max={60} onChange={x=>setAttributes({textShadow:{...textShadowCfg,x}})} />
-						<RangeControl label="影の縦ずれ（px）" value={textShadowCfg.y} min={-60} max={60} onChange={y=>setAttributes({textShadow:{...textShadowCfg,y}})} />
-						<RangeControl label="影のぼかし（px）" value={textShadowCfg.blur} min={0} max={40} onChange={blur=>setAttributes({textShadow:{...textShadowCfg,blur}})} />
+						<PanelColorGradientSettings title={__("Text shadow color", "block-collections")} settings={[{label:__("Shadow color", "block-collections"),colorValue:textShadowCfg.color,onColorChange:(color?:string)=>setAttributes({textShadow:{...textShadowCfg,color}})}]} />
+						<RangeControl label={__("Shadow horizontal offset (px)", "block-collections")} value={textShadowCfg.x} min={-60} max={60} onChange={x=>setAttributes({textShadow:{...textShadowCfg,x}})} />
+						<RangeControl label={__("Shadow vertical offset (px)", "block-collections")} value={textShadowCfg.y} min={-60} max={60} onChange={y=>setAttributes({textShadow:{...textShadowCfg,y}})} />
+						<RangeControl label={__("Shadow blur (px)", "block-collections")} value={textShadowCfg.blur} min={0} max={40} onChange={blur=>setAttributes({textShadow:{...textShadowCfg,blur}})} />
 					</>}
 				</PanelBody>
-				<PanelBody title="文字グラデーション" initialOpen={false}>
-					<ToggleControl label="文字にグラデーションを使う" checked={!!attributes.textGradient} onChange={enabled=>setAttributes({textGradient:enabled?gradientCfg:undefined})} />
+				<PanelBody title={__("Text gradient", "block-collections")} initialOpen={false}>
+					<ToggleControl label={__("Use a gradient on the text", "block-collections")} checked={!!attributes.textGradient} onChange={enabled=>setAttributes({textGradient:enabled?gradientCfg:undefined})} />
 					{attributes.textGradient && <>
-						<PanelColorGradientSettings title="グラデーションの色" settings={[
-							{label:"開始色",colorValue:gradientCfg.start,onColorChange:(start?:string)=>setAttributes({textGradient:{...gradientCfg,start}})},
-							{label:"終了色",colorValue:gradientCfg.end,onColorChange:(end?:string)=>setAttributes({textGradient:{...gradientCfg,end}})},
+						<PanelColorGradientSettings title={__("Gradient colors", "block-collections")} settings={[
+							{label:__("Start color", "block-collections"),colorValue:gradientCfg.start,onColorChange:(start?:string)=>setAttributes({textGradient:{...gradientCfg,start}})},
+							{label:__("End color", "block-collections"),colorValue:gradientCfg.end,onColorChange:(end?:string)=>setAttributes({textGradient:{...gradientCfg,end}})},
 						]} />
-						<RangeControl label="グラデーションの角度（度）" value={gradientCfg.angle} min={0} max={360} onChange={angle=>setAttributes({textGradient:{...gradientCfg,angle}})} />
+						<RangeControl label={__("Gradient angle (degrees)", "block-collections")} value={gradientCfg.angle} min={0} max={360} onChange={angle=>setAttributes({textGradient:{...gradientCfg,angle}})} />
 					</>}
 				</PanelBody>
 				<PanelBody
@@ -1468,15 +1491,15 @@ export default function Edit({
 								value: "fade",
 							},
 							{ label: __("Rise up", "block-collections"), value: "rise" },
-							{ label: "連続横スクロール", value: "marquee", disabled: titleType !== "plaine" },
+							{ label: __("Marquee (continuous horizontal scroll)", "block-collections"), value: "marquee", disabled: titleType !== "plaine" },
 							{ label: __("Continuous rotation", "block-collections"), value: "rotate", disabled: titleType !== "plaine" || !circleLayout.allowed },
 						]}
 						onChange={(value: string) => setAnimationType(value as TitleAnimationType)}
-						help={animationType === "marquee" ? "文章を1回入力すると、表示幅に合わせて繰り返し配置します。内容は「設定 → タイトルの文字」で編集できます。" : animationType === "rotate"
+						help={animationType === "marquee" ? __("Enter the text once and it is repeated to fill the width. Edit it in the title text field of the settings tab.", "block-collections") : animationType === "rotate"
 							? __("The title width determines the circle diameter. The title height automatically matches its width. Set text size with the normal title settings.", "block-collections")
 							: __("The text is split into characters when the page is displayed. Screen readers read the original text.", "block-collections")}
 					/>
-					{!circleLayout.allowed && <p role="status" className="itmar-circle-layout-help">{circleLayout.reason}{animationType === "rotate" ? " 設定は保持しています。条件を満たすと回転を再開します。" : ""}</p>}
+					{!circleLayout.allowed && <p role="status" className="itmar-circle-layout-help">{circleLayout.reason}{animationType === "rotate" ? ` ${__("The setting is kept. Rotation resumes when the conditions are met.", "block-collections")}` : ""}</p>}
 					{animationType === "rotate" && <>
 						<SelectControl label={__("Rotation direction", "block-collections")} value={rotationCfg.direction === "counterclockwise" ? "counterclockwise" : "clockwise"}
 							options={[{label:__("Clockwise","block-collections"),value:"clockwise"},{label:__("Counterclockwise","block-collections"),value:"counterclockwise"}]}
@@ -1484,10 +1507,10 @@ export default function Edit({
 						<RangeControl label={__("Rotation period (seconds)","block-collections")} value={rotationCfg.duration} min={2} max={180} onChange={(duration)=>setAttributes({titleRotation:{...rotationCfg,duration}})} />
 					</>}
 					{animationType === "marquee" && <>
-						<SelectControl label="流れる方向" value={marqueeCfg.direction} options={[{label:"左へ",value:"left"},{label:"右へ",value:"right"}]} onChange={direction=>setAttributes({marquee:{...marqueeCfg,direction:direction as "left"|"right"}})} />
-						<RangeControl label="流れる速度（px/秒）" value={marqueeCfg.speed} min={10} max={400} onChange={speed=>setAttributes({marquee:{...marqueeCfg,speed}})} />
-						<RangeControl label="文章の間隔（px）" value={marqueeCfg.gap} min={0} max={400} onChange={gap=>setAttributes({marquee:{...marqueeCfg,gap}})} />
-						<ToggleControl label="マウスを重ねると一時停止" checked={marqueeCfg.pauseOnHover} onChange={pauseOnHover=>setAttributes({marquee:{...marqueeCfg,pauseOnHover}})} />
+						<SelectControl label={__("Scroll direction", "block-collections")} value={marqueeCfg.direction} options={[{label:__("To the left", "block-collections"),value:"left"},{label:__("To the right", "block-collections"),value:"right"}]} onChange={direction=>setAttributes({marquee:{...marqueeCfg,direction:direction as "left"|"right"}})} />
+						<RangeControl label={__("Scroll speed (px/s)", "block-collections")} value={marqueeCfg.speed} min={10} max={400} onChange={speed=>setAttributes({marquee:{...marqueeCfg,speed}})} />
+						<RangeControl label={__("Gap between repetitions (px)", "block-collections")} value={marqueeCfg.gap} min={0} max={400} onChange={gap=>setAttributes({marquee:{...marqueeCfg,gap}})} />
+						<ToggleControl label={__("Pause on hover", "block-collections")} checked={marqueeCfg.pauseOnHover} onChange={pauseOnHover=>setAttributes({marquee:{...marqueeCfg,pauseOnHover}})} />
 					</>}
 					{(animationType === "fade" || animationType === "rise") && charCfg && (
 						<>
@@ -2053,6 +2076,304 @@ export default function Edit({
 										withInputField={false}
 									/>
 								</PanelBody>
+							</>
+						)}
+					</PanelBody>
+				)}
+
+				{className?.split(" ").includes("is-style-frame") && (
+					<PanelBody
+						title={__("Frame Settings", "block-collections")}
+						initialOpen={false}
+						className="title_design_ctrl"
+					>
+						<SelectControl
+							label={__("Frame Type", "block-collections")}
+							value={frameType}
+							options={[
+								{ value: "cross", label: __("Cross Lines", "block-collections") },
+								{ value: "arch", label: __("Arch", "block-collections") },
+								{ value: "flag", label: __("Flag", "block-collections") },
+								{ value: "corner", label: __("Corner Squares", "block-collections") },
+							]}
+							onChange={(newValue: string) => {
+								const nextType = newValue as FrameType;
+								//寸法は種類ごとの初期値に戻し、色と線の太さは引き継ぐ
+								setLocalOptionStyle((prev) => ({
+									...prev,
+									...frameTypeDefaults[nextType],
+									frameType: nextType,
+								}));
+							}}
+						/>
+						<PanelColorGradientSettings
+							title={__("Line Color Setting", "block-collections")}
+							settings={[
+								{
+									colorValue: optionStyle?.colorVal_line || "var(--itmar-content)",
+									label: __("Choose Line Color", "block-collections"),
+									onColorChange: (newValue?: string) => {
+										setLocalOptionStyle((prev) => ({
+											...prev,
+											colorVal_line: newValue,
+										}));
+									},
+								},
+							]}
+						/>
+						<RangeControl
+							label={__("Line Width", "block-collections")}
+							value={optionStyle?.lineWidth ?? 1}
+							min={1}
+							max={10}
+							step={1}
+							onChange={(newValue?: number) => {
+								setLocalOptionStyle((prev) => ({
+									...prev,
+									lineWidth: newValue ?? 1,
+								}));
+							}}
+						/>
+						{(frameType === "cross" || frameType === "corner") && (
+							<RangeControl
+								label={__("Line Length", "block-collections")}
+								value={optionStyle?.lineLength ?? frameTypeDefaults[frameType].lineLength}
+								min={8}
+								max={400}
+								step={1}
+								onChange={(newValue?: number) => {
+									setLocalOptionStyle((prev) => ({
+										...prev,
+										lineLength: newValue ?? frameTypeDefaults[frameType].lineLength,
+									}));
+								}}
+							/>
+						)}
+						{(frameType === "arch") && (
+							<RangeControl
+								label={__("Line Length (%)", "block-collections")}
+								value={optionStyle?.lineRatio ?? frameTypeDefaults[frameType].lineRatio}
+								min={10}
+								max={100}
+								step={1}
+								onChange={(newValue?: number) => {
+									setLocalOptionStyle((prev) => ({
+										...prev,
+										lineRatio: newValue ?? frameTypeDefaults[frameType].lineRatio,
+									}));
+								}}
+							/>
+						)}
+						{(frameType === "cross") && (
+							<RangeControl
+								label={__("Line Gap", "block-collections")}
+								value={optionStyle?.lineGap ?? frameTypeDefaults[frameType].lineGap}
+								min={0}
+								max={30}
+								step={1}
+								onChange={(newValue?: number) => {
+									setLocalOptionStyle((prev) => ({
+										...prev,
+										lineGap: newValue ?? frameTypeDefaults[frameType].lineGap,
+									}));
+								}}
+							/>
+						)}
+						{(frameType === "cross") && (
+							<RangeControl
+								label={__("Cross Offset", "block-collections")}
+								value={optionStyle?.lineOffset ?? frameTypeDefaults[frameType].lineOffset}
+								min={0}
+								max={40}
+								step={1}
+								onChange={(newValue?: number) => {
+									setLocalOptionStyle((prev) => ({
+										...prev,
+										lineOffset: newValue ?? frameTypeDefaults[frameType].lineOffset,
+									}));
+								}}
+							/>
+						)}
+						{(frameType === "flag" || frameType === "corner") && (
+							<RangeControl
+								label={__("Ornament Size", "block-collections")}
+								value={optionStyle?.ornamentSize ?? frameTypeDefaults[frameType].ornamentSize}
+								min={4}
+								max={60}
+								step={1}
+								onChange={(newValue?: number) => {
+									setLocalOptionStyle((prev) => ({
+										...prev,
+										ornamentSize: newValue ?? frameTypeDefaults[frameType].ornamentSize,
+									}));
+								}}
+							/>
+						)}
+						{(frameType === "flag") && (
+							<RangeControl
+								label={__("Notch Depth", "block-collections")}
+								value={optionStyle?.notchDepth ?? frameTypeDefaults[frameType].notchDepth}
+								min={0}
+								max={80}
+								step={1}
+								onChange={(newValue?: number) => {
+									setLocalOptionStyle((prev) => ({
+										...prev,
+										notchDepth: newValue ?? frameTypeDefaults[frameType].notchDepth,
+									}));
+								}}
+							/>
+						)}
+						<RangeControl
+							label={__("Frame Space", "block-collections")}
+							value={optionStyle?.frameSpace ?? 12}
+							min={0}
+							max={80}
+							step={1}
+							onChange={(newValue?: number) => {
+								setLocalOptionStyle((prev) => ({
+									...prev,
+									frameSpace: newValue ?? 12,
+								}));
+							}}
+						/>
+						<ToggleControl
+							label={__("Show Accent", "block-collections")}
+							checked={!!optionStyle?.isAccent}
+							onChange={(newValue: boolean) => {
+								setLocalOptionStyle((prev) => ({
+									...prev,
+									isAccent: newValue,
+								}));
+							}}
+						/>
+						{optionStyle?.isAccent && (
+							<>
+						<PanelColorGradientSettings
+							title={__("Accent Color Setting", "block-collections")}
+							settings={[
+								{
+									colorValue: optionStyle?.colorVal_accent || "var(--itmar-accent-1)",
+									gradientValue: optionStyle?.gradientVal_accent,
+									label: __("Choose Accent Background", "block-collections"),
+									onColorChange: (newValue?: string) => {
+										setLocalOptionStyle((prev) => ({
+											...prev,
+											colorVal_accent: newValue,
+										}));
+									},
+									onGradientChange: (newValue?: string) => {
+										setLocalOptionStyle((prev) => ({
+											...prev,
+											gradientVal_accent: newValue,
+										}));
+									},
+								},
+							]}
+						/>
+								{(frameType === "cross" || frameType === "arch") && (
+									<RangeControl
+										label={__("Accent Size", "block-collections")}
+										value={optionStyle?.accentSize ?? frameTypeDefaults[frameType].accentSize}
+										min={4}
+										max={240}
+										step={1}
+										onChange={(newValue?: number) => {
+											setLocalOptionStyle((prev) => ({
+												...prev,
+												accentSize: newValue ?? frameTypeDefaults[frameType].accentSize,
+											}));
+										}}
+									/>
+								)}
+								{(frameType === "flag" || frameType === "corner") && (
+									<RangeControl
+										label={__("Accent Size (%)", "block-collections")}
+										value={optionStyle?.accentLength ?? frameTypeDefaults[frameType].accentLength}
+										min={5}
+										max={100}
+										step={1}
+										onChange={(newValue?: number) => {
+											setLocalOptionStyle((prev) => ({
+												...prev,
+												accentLength: newValue ?? frameTypeDefaults[frameType].accentLength,
+											}));
+										}}
+									/>
+								)}
+								{(frameType === "flag" || frameType === "corner") && (
+									<RangeControl
+										label={__("Accent Slant", "block-collections")}
+										value={optionStyle?.accentSlant ?? frameTypeDefaults[frameType].accentSlant}
+										min={0}
+										max={240}
+										step={1}
+										onChange={(newValue?: number) => {
+											setLocalOptionStyle((prev) => ({
+												...prev,
+												accentSlant: newValue ?? frameTypeDefaults[frameType].accentSlant,
+											}));
+										}}
+									/>
+								)}
+								{(frameType === "arch") && (
+									<RangeControl
+										label={__("Accent Position (%)", "block-collections")}
+										value={optionStyle?.accentPos ?? frameTypeDefaults[frameType].accentPos}
+										min={0}
+										max={100}
+										step={1}
+										onChange={(newValue?: number) => {
+											setLocalOptionStyle((prev) => ({
+												...prev,
+												accentPos: newValue ?? frameTypeDefaults[frameType].accentPos,
+											}));
+										}}
+									/>
+								)}
+								{(frameType === "flag" || frameType === "corner") && (
+									<RangeControl
+										label={__("Accent Position (%)", "block-collections")}
+										value={optionStyle?.accentOffset ?? frameTypeDefaults[frameType].accentOffset}
+										min={0}
+										max={100}
+										step={1}
+										onChange={(newValue?: number) => {
+											setLocalOptionStyle((prev) => ({
+												...prev,
+												accentOffset: newValue ?? frameTypeDefaults[frameType].accentOffset,
+											}));
+										}}
+									/>
+								)}
+								{frameType === "arch" && (
+									<RangeControl
+										label={__("Arch Width (%)", "block-collections")}
+										value={optionStyle?.accentThickness ?? frameTypeDefaults.arch.accentThickness}
+										min={5}
+										max={100}
+										step={1}
+										onChange={(newValue?: number) => {
+											setLocalOptionStyle((prev) => ({
+												...prev,
+												accentThickness: newValue ?? frameTypeDefaults.arch.accentThickness,
+											}));
+										}}
+									/>
+								)}
+						<RangeControl
+							label={__("Accent Opacity", "block-collections")}
+							value={optionStyle?.accentOpacity ?? 0.8}
+							min={0}
+							max={1}
+							step={0.1}
+							onChange={(newValue?: number) => {
+								setLocalOptionStyle((prev) => ({
+									...prev,
+									accentOpacity: newValue ?? 0.8,
+								}));
+							}}
+						/>
 							</>
 						)}
 					</PanelBody>

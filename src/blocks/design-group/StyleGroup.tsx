@@ -188,11 +188,13 @@ export const createGroupStyleCss = (
 		position = { x: "0px", y: "0px" },
 		mobile_position,
 		is_menu,
+		hamburger_style,
 		is_submenu,
 		isAppear = true,
 		has_submenu,
 		zIndex,
 		scrollInside,
+		scrollbarStyle,
 		clipContent,
 		anime_prm,
 	} = attributes;
@@ -281,13 +283,14 @@ export const createGroupStyleCss = (
 	 */
 	const drawerCss = (layout: GroupLayout): string => {
 		const menuTopMargin = menuTopMarginOf(layout);
+		const fromRight = hamburger_style?.drawerSide === "right";
 		return `
 				${scope} {
 					position: fixed !important;
 					top: 0;
-					left: 0;
+					${fromRight ? "right: 0; left: auto;" : "left: 0;"}
 					margin-top: ${menuTopMargin};
-					transform: translateX(-100%);
+					transform: translateX(${fromRight ? "100%" : "-100%"});
 					transition: all 0.5s ease 0s;
 					z-index: ${typeof zIndex === "number" ? zIndex : 120};
 					height: calc(100vh - ${menuTopMargin});
@@ -408,7 +411,7 @@ export const createGroupStyleCss = (
 	 * 外へ出る影やサブメニューは切れるので、選んだときだけ有効にする。
 	 */
 	const scrollCss = scrollInside
-		? "overflow-y: auto; overscroll-behavior: contain;"
+		? `overflow-y: auto; overscroll-behavior: contain;${scrollbarStyle === "thin" ? "overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(110, 104, 118, 0.4) transparent; scrollbar-gutter: stable;" : ""}`
 		: clipContent ? "overflow: hidden;" : "";
 
 	const defaultDirection = createDirectionCss(scope, default_val);

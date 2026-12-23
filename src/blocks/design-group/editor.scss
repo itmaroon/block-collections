@@ -37,3 +37,16 @@
 	display: block;
 	pointer-events: none;
 }
+
+// Raising only a nested modal cannot escape the login bar/pattern's stacking
+// context. Promote the ancestor path while To Front is active; To Back removes
+// the marker and restores every original stacking level automatically.
+.editor-styles-wrapper {
+	:is(.wp-block, .itmar-wrap, .group_contents, .block-editor-block-list__layout):has([data-itmar-editor-front-layer="true"]) {
+		z-index: 100000 !important;
+	}
+	.itmar-wrap:has(> [data-itmar-editor-front-layer="true"]),
+	[data-itmar-editor-front-layer="true"] {
+		z-index: 100001 !important;
+	}
+}

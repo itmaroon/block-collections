@@ -30,7 +30,7 @@ export interface TitleStyleScopes {
 /** モバイルでのサブメニューの開き方。
  *  "virtical" = アコーディオン（真下に展開）／"horizen" = 横からスライドする板。
  *  未設定のときは is_title_menu から導く（既存ブロックの保存内容を変えないため）。 */
-export type MobileSubmenuMode = "virtical" | "horizen";
+export type MobileSubmenuMode = "virtical" | "horizen" | "dropdown";
 
 export interface TitleAttributes {
 	/** 文字列、または言語コードをキーにした文字列のオブジェクト（lang.ts） */
@@ -103,6 +103,7 @@ export interface TitleEditProps {
 	attributes: TitleAttributes;
 	setAttributes: (attributes: Partial<TitleAttributes>) => void;
 	clientId: string;
+	isSelected?: boolean;
 }
 
 export interface TitleSaveProps {

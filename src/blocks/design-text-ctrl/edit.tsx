@@ -675,7 +675,7 @@ export default function Edit(props: TextCtrlEditProps) {
 								className="toggle-password-button"
 								onClick={() => setShowPassword(!showPassword)}
 								aria-label={
-									showPassword ? "パスワードを非表示" : "パスワードを表示"
+									showPassword ? __("Hide password", "block-collections") : __("Show password", "block-collections")
 								}
 							>
 								<img

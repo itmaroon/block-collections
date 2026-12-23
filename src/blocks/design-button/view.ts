@@ -235,30 +235,86 @@ const initScrollTop = (block: HTMLElement): void => {
 	updateScrollTopVisibility();
 };
 
+/*
+ * 伸縮の対象は、ボタンに一番近いところにある同じIDのグループ。
+ * 投稿一覧はカードを複製するので、同じIDがページに何個もできる。
+ */
+const findStretchTarget = (block: Element, groupId: string): HTMLElement | null => {
+	if (!groupId) return null;
+	const selector = `[id="${CSS.escape(groupId)}"]`;
+	for (let scope = block.parentElement; scope; scope = scope.parentElement) {
+		const found = scope.querySelector<HTMLElement>(selector);
+		if (found) return found;
+	}
+	return null;
+};
+
 jQuery(function ($) {
-	$(".wp-block-itmar-design-button").each(function () {
-		const $button = $(this);
+	const stretchPanels = new WeakMap<HTMLElement, { open: boolean; controls: Array<(open: boolean) => void> }>();
+	const stretchTargets = new WeakMap<HTMLElement, HTMLElement>();
+	const readyButtons = new WeakSet<Element>();
+	const initButton = (block: HTMLElement) => {
+		if (readyButtons.has(block)) return;
+		const $button = $(block);
 		const rawAttributes = $button.attr("data-attributes");
 		const blockAttributes: DesignButtonAttributes | null = rawAttributes
 			? JSON.parse(rawAttributes)
 			: null;
 		if (!blockAttributes) return;
 		if (blockAttributes.linkKind === "scrolltop") {
-			initScrollTop(this as HTMLElement);
+			readyButtons.add(block);
+			initScrollTop(block);
 			return;
 		}
 		if (blockAttributes.linkKind === "overlay") {
 			const groupId = blockAttributes.stretchInfo?.groupId;
 			const buttonEl = $button.find(".itmar_design_button").get(0);
-			if (groupId && buttonEl) initOverlay(groupId, buttonEl);
+			if (groupId && buttonEl) {
+				readyButtons.add(block);
+				initOverlay(groupId, buttonEl);
+			}
 			return;
 		}
 		//伸縮の対象は、リンク種別が stretch のボタンだけ
 		if (blockAttributes.linkKind !== "stretch") return;
-		const el = $(`#${blockAttributes.stretchInfo.groupId}`).get(0);
-		if (!el) return;
-		applyStretchAccordion(el, false);
-	});
+		const info = blockAttributes.stretchInfo;
+		const el = findStretchTarget(block, info.groupId);
+		const button = $button.find(".itmar_design_button").get(0);
+		if (!el || !button) return;
+		readyButtons.add(block);
+		let panel = stretchPanels.get(el);
+		if (!panel) {
+			panel = { open: info.isOpen === true, controls: [] };
+			stretchPanels.set(el, panel);
+			applyStretchAccordion(el, panel.open);
+		}
+		stretchTargets.set(button, el);
+		button.setAttribute("aria-controls", el.id);
+		const sync = (open: boolean) => {
+			button.classList.toggle("is-open", open);
+			button.setAttribute("aria-expanded", String(open));
+			$(button).children("div").first()
+				.css("--stretch-arrow-rotate", open ? "-45deg" : "135deg")
+				.text(textForLang(open ? info.openText : info.closeText, currentViewLang()));
+		};
+		panel.controls.push(sync);
+		sync(panel.open);
+	};
+	const initButtonsIn = (root: ParentNode) =>
+		root.querySelectorAll<HTMLElement>(".wp-block-itmar-design-button").forEach(initButton);
+	initButtonsIn(document);
+	//あとから描かれるボタン（投稿一覧のカードなど）も準備する
+	new MutationObserver((records) => {
+		const added = records.some((record) =>
+			Array.from(record.addedNodes).some(
+				(node) =>
+					node instanceof Element &&
+					(node.matches(".wp-block-itmar-design-button, .itmar-wrap") ||
+						node.querySelector(".wp-block-itmar-design-button") !== null),
+			),
+		);
+		if (added) initButtonsIn(document);
+	}).observe(document.body, { childList: true, subtree: true });
 
 	/* ------------------------------
   design-buttonイベントハンドラ
@@ -321,35 +377,12 @@ jQuery(function ($) {
 			setOverlay(groupId, root, !root.classList.contains(OVERLAY_OPEN_CLASS));
 			//ストレッチの処理
 		} else if ($(this).data("back") === "stretch") {
-			//ブロックの属性を取得
-			const rawAttributes = $(this)
-				.closest(".wp-block-itmar-design-button")
-				.attr("data-attributes");
-
-			const blockAttributes: DesignButtonAttributes | null = rawAttributes
-				? JSON.parse(rawAttributes)
-				: null;
-			if (!blockAttributes) return;
-
-			const el = $(`#${blockAttributes.stretchInfo.groupId}`).get(0);
-			if (!el) return;
-			const isOpen = !$(this).hasClass("is-open");
-
-			$(this).toggleClass("is-open", isOpen);
-
-			applyStretchAccordion(el, isOpen);
-			//ボタンのレンダリング変更
-			const $pseudo = $(this).find(".stretch_pseudo");
-			$pseudo
-				.css("--stretch-arrow-rotate", isOpen ? "-45deg" : "135deg")
-				.text(
-					textForLang(
-						isOpen
-							? blockAttributes.stretchInfo.openText
-							: blockAttributes.stretchInfo.closeText,
-						currentViewLang(),
-					),
-				);
+			const el = stretchTargets.get(this);
+			const panel = el && stretchPanels.get(el);
+			if (!el || !panel) return;
+			panel.open = !panel.open;
+			applyStretchAccordion(el, panel.open);
+			panel.controls.forEach((sync) => sync(panel.open));
 		}
 	});
 });

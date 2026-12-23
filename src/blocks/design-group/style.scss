@@ -189,7 +189,8 @@
   font-size: 13.3333px;
   top: 1.5em;
   right: 1.5em;
-  z-index: 5;
+  // パネル内のタイトル（ホバー時 z-index: 20）より手前に置く。
+  z-index: 21;
   width: 2.2em;
   height: 2.2em;
   margin: 0 !important;

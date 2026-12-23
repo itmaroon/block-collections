@@ -6,7 +6,7 @@ import {
 } from "@wordpress/block-editor";
 import { PanelBody, BoxControl, BorderBoxControl } from "@wordpress/components";
 import { useState, useEffect } from "@wordpress/element";
-import type { ToolTipsProps } from "./types";
+import type { ToolTipsProps, TooltipAttributes } from "../shared/types";
 
 //スペースのリセットバリュー
 const padding_resetValues = {
@@ -78,7 +78,7 @@ export default function ToolTips(props: ToolTipsProps) {
 						{
 							colorValue: color,
 							label: __("Choose Text color", "block-collections"),
-							onColorChange: (newValue) => {
+							onColorChange: (newValue: string | undefined) => {
 								const setStyle = { ...attributes, color: newValue };
 								props.onChange(setStyle);
 							},
@@ -88,12 +88,12 @@ export default function ToolTips(props: ToolTipsProps) {
 							gradientValue: bgGradient,
 
 							label: __("Choose Background color", "block-collections"),
-							onColorChange: (newValue) => {
+							onColorChange: (newValue: string | undefined) => {
 								setLocalBgColor(newValue);
 								//setLocalBgGradient("");
 							},
 
-							onGradientChange: (newValue) => {
+							onGradientChange: (newValue: string | undefined) => {
 								setLocalBgGradient(newValue);
 								//setLocalBgColor(""); //bgColorがundefinedだとデフォルトがセットされてしまう
 							},
@@ -116,7 +116,7 @@ export default function ToolTips(props: ToolTipsProps) {
 					/>
 					<BorderRadiusControl
 						values={borderRadius}
-						onChange={(newBrVal) => {
+						onChange={(newBrVal: string | TooltipAttributes["borderRadius"]) => {
 							const setVal =
 								typeof newBrVal === "string" ? { value: newBrVal } : newBrVal;
 							const setStyle = { ...attributes, borderRadius: setVal };

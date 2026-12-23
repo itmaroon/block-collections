@@ -107,7 +107,6 @@ export default function LabelBox(props: LabelBoxProps) {
 							<TextControl
 								label={`${__("Show 'required'", "block-collections")}${langSuffix}`}
 								value={requiredDisplay}
-								isPressEnterToChange
 								onChange={(newVal: string) => {
 									if (lang) {
 										lang.set("requiredDisplay", newVal);
@@ -129,9 +128,7 @@ export default function LabelBox(props: LabelBoxProps) {
 					<PanelRow className="labelInfo_row">
 						<TextControl
 							label={`${__("Text of Label", "block-collections")}${langSuffix}`}
-							labelPosition="top"
 							value={labelContent}
-							isPressEnterToChange
 							onChange={(newValue: string) =>
 								lang
 									? lang.set("labelContent", newValue)

@@ -2,17 +2,17 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Block Collections 2.6.0\n"
+"Project-Id-Version: Block Collections 2.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/block-collections\n"
-"POT-Creation-Date: 2026-10-14T03:05:19+02:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Domain: block-collections\n"
+"POT-Creation-Date: 2026-12-20T07:19:28+01:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: block-collections\n"
 
 #. Plugin Name of the plugin
 #: block-collections.php
@@ -21,9 +21,7 @@ msgstr ""
 
 #. Description of the plugin
 #: block-collections.php
-msgid ""
-"A plug-in collects multiple blocks of small-scale user interface "
-"functionality."
+msgid "A plug-in collects multiple blocks of small-scale user interface functionality."
 msgstr ""
 
 #. Author of the plugin
@@ -31,22 +29,27 @@ msgstr ""
 msgid "Web Creator ITmaroon"
 msgstr ""
 
-#: block-collections.php:144 build/blocks/design-calender/index.js:1
-#: build/blocks/design-calender/view.js:1 build/blocks/design-group/index.js:1
+#: block-collections.php:144
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-calender/view.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-radio/index.js:1
 msgid "Clear"
 msgstr ""
 
-#: block-collections.php:147 build/607.js:1
+#: block-collections.php:147
+#: build/17.js:1
 #: build/blocks/design-select/index.js:1
 msgid "Please Select."
 msgstr ""
 
-#: block-collections.php:151 build/398.js:1
+#: block-collections.php:151
+#: build/399.js:1
 msgid "Address Search"
 msgstr ""
 
-#: block-collections.php:152 build/398.js:1
+#: block-collections.php:152
+#: build/399.js:1
 msgid "example"
 msgstr ""
 
@@ -54,607 +57,814 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: block-collections.php:405
+#: block-collections.php:436
 msgid "The requested calendar month is invalid."
 msgstr ""
 
-#: block-collections.php:413
+#: block-collections.php:444
 msgid "Google Calendar API key is not configured."
 msgstr ""
 
-#: block-collections.php:452 build/blocks/design-calender/index.js:1
+#: block-collections.php:483
+#: build/blocks/design-calender/index.js:1
 msgid "Holiday information could not be retrieved."
 msgstr ""
 
-#: block-collections.php:464
-msgid ""
-"Google Calendar rejected the API request. Check the API key and its "
-"restrictions."
+#: block-collections.php:495
+msgid "Google Calendar rejected the API request. Check the API key and its restrictions."
 msgstr ""
 
-#: block-collections.php:473
+#: block-collections.php:504
 msgid "Google Calendar returned an invalid response."
 msgstr ""
 
-#: build/398.js:1 build/607.js:1
+#: build/17.js:1
+#: build/399.js:1
 msgid "Required Settings"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1
+#: build/17.js:1
+#: build/399.js:1
 msgid "Required input"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1
+#: build/17.js:1
+#: build/399.js:1
 msgid "Show 'required'"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1
+#: build/17.js:1
+#: build/399.js:1
 msgid "Label Settings"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1
+#: build/17.js:1
+#: build/399.js:1
 msgid "Text of Label"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1
+#: build/17.js:1
+#: build/399.js:1
 msgid "Label Alignment(mobile)"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1
+#: build/17.js:1
+#: build/399.js:1
 msgid "Label Alignment(desk top)"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1
+#: build/17.js:1
+#: build/399.js:1
 msgid "Selecting the center vertically or horizontally will hide it."
 msgstr ""
 
-#: build/398.js:1 build/607.js:1 build/blocks/design-checkbox/index.js:1
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-checkbox/index.js:1
 msgid "Label style settings"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1 build/blocks/design-button/index.js:1
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
 #: build/blocks/design-calender/index.js:1
 #: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-process/index.js:1 build/blocks/design-radio/index.js:1
-#: build/blocks/design-table/index.js:1 build/blocks/design-title/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Typography"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1 build/blocks/design-button/index.js:1
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
 #: build/blocks/design-calender/index.js:1
 #: build/blocks/design-checkbox/index.js:1
 msgid "Label Color Setting"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1 build/blocks/design-button/index.js:1
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
 #: build/blocks/design-calender/index.js:1
 #: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-process/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Choose Text color"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1 build/blocks/design-button/index.js:1
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
 #: build/blocks/design-calender/index.js:1
-#: build/blocks/design-table/index.js:1 build/blocks/design-title/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Choose Background color"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1 build/blocks/design-button/index.js:1
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
 #: build/blocks/design-calender/index.js:1
 #: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-process/index.js:1 build/blocks/design-radio/index.js:1
-#: build/blocks/design-table/index.js:1 build/blocks/design-title/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Border Settings"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1 build/blocks/code-highlight/index.js:1
-#: build/blocks/design-title/index.js:1 build/gutenberg-ex.js:1
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/code-highlight/index.js:1
+#: build/blocks/design-title/index.js:2
+#: build/gutenberg-ex.js:1
 msgid "Padding settings"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1
+#: build/17.js:1
+#: build/399.js:1
 msgid "Spacing with textbox"
 msgstr ""
 
-#: build/398.js:1 build/blocks/design-calender/index.js:1
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
 #: build/blocks/design-checkbox/index.js:1
 #: build/blocks/design-radio/index.js:1
-msgid "Input element information setting"
-msgstr ""
-
-#: build/398.js:1
-msgid "ID and Name attribute name"
-msgstr ""
-
-#: build/398.js:1
-msgid "PlaceHolder"
-msgstr ""
-
-#: build/398.js:1
-msgid "Kind of Input Element"
-msgstr ""
-
-#: build/398.js:1
-msgid "Number Options"
-msgstr ""
-
-#: build/398.js:1
-msgid "Minimum value (min)"
-msgstr ""
-
-#: build/398.js:1
-msgid "Set the minimum allowed value."
-msgstr ""
-
-#: build/398.js:1
-msgid "Maximum value (max)"
-msgstr ""
-
-#: build/398.js:1
-msgid "Set the maximum allowed value."
-msgstr ""
-
-#: build/398.js:1
-msgid "Step"
-msgstr ""
-
-#: build/398.js:1
-msgid "Change the increment/decrement step for the value."
-msgstr ""
-
-#: build/398.js:1
-msgid ""
-"The minimum value (min) should not be greater than the maximum value (max)."
-msgstr ""
-
-#: build/398.js:1
-msgid "Address text box"
-msgstr ""
-
-#: build/398.js:1 build/607.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-process/index.js:1 build/blocks/design-radio/index.js:1
 #: build/blocks/design-table/index.js:1
-msgid "Global settings"
+#: build/blocks/design-title/index.js:2
+msgid "Translate again automatically"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
 #: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-process/index.js:1 build/blocks/design-radio/index.js:1
+#: build/blocks/design-radio/index.js:1
 #: build/blocks/design-table/index.js:1
-msgid "Background Color Setting"
+#: build/blocks/design-title/index.js:2
+msgid "Manual"
 msgstr ""
 
-#: build/398.js:1
-msgid "Focus Color Setting"
-msgstr ""
-
-#: build/398.js:1
-msgid "Choose Focus color"
-msgstr ""
-
-#: build/398.js:1 build/607.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
 #: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-msgid "Margin settings(mobile)"
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Auto"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
 #: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-msgid "Margin settings(desk top)"
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Editing language"
 msgstr ""
 
-#: build/398.js:1 build/607.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Padding settings(mobile)"
-msgstr ""
-
-#: build/398.js:1 build/607.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Padding settings(desk top)"
-msgstr ""
-
-#: build/398.js:1 build/607.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Is Shadow"
-msgstr ""
-
-#: build/398.js:1
-msgid "Input Box style settings"
-msgstr ""
-
-#: build/398.js:1
-msgid "Free Width(mobile)"
-msgstr ""
-
-#: build/398.js:1
-msgid "Free Width(desk top)"
-msgstr ""
-
-#: build/398.js:1
-msgid "Line Height(mobile)"
-msgstr ""
-
-#: build/398.js:1
-msgid "Line Height(desk top)"
-msgstr ""
-
-#: build/398.js:1
-msgid "Color Settings"
-msgstr ""
-
-#: build/398.js:1 build/blocks/design-text-ctrl/view.js:1
-msgid "Please enter your postal code as 7 digits without hyphens."
-msgstr ""
-
-#: build/398.js:1 build/blocks/design-text-ctrl/view.js:1
-msgid "Error fetching address"
-msgstr ""
-
-#: build/398.js:1 build/blocks/design-text-ctrl/view.js:1
-msgid "No matching address found"
-msgstr ""
-
-#: build/398.js:1 build/blocks/design-text-ctrl/view.js:1
-msgid "Communication failed"
-msgstr ""
-
-#: build/398.js:1 build/blocks/design-text-ctrl/view.js:1
-msgid "The block to enter the address cannot be found."
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Shadow Type"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Normal"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Neumorphism"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Claymorphism"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Glassmorphism"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "unevenness"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Normal settings"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Spread"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Lateral direction"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Longitudinal direction"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Blur"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Shadow Color Setting"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Choose Shadow color"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Neumorphism settings"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Distance"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Intensity"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Claymorphism settings"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Opacity"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Grassmophism settings"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Glass blur"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Glass Opacity"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-group/index.js:1 build/blocks/design-process/index.js:1
-#: build/blocks/design-radio/index.js:1 build/blocks/design-table/index.js:1
-#: build/blocks/design-title/index.js:1
-msgid "Show outline"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-process/index.js:1 build/blocks/design-radio/index.js:1
-#: build/blocks/design-table/index.js:1 build/blocks/design-title/index.js:1
-msgid "Size(mobile)"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-process/index.js:1 build/blocks/design-radio/index.js:1
-#: build/blocks/design-table/index.js:1 build/blocks/design-title/index.js:1
-msgid "Size(desktop)"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-process/index.js:1 build/blocks/design-radio/index.js:1
-#: build/blocks/design-table/index.js:1 build/blocks/design-title/index.js:1
-msgid "font family"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-process/index.js:1 build/blocks/design-radio/index.js:1
-#: build/blocks/design-table/index.js:1 build/blocks/design-title/index.js:1
-msgid "font weight"
-msgstr ""
-
-#: build/447.js:1 build/blocks/design-button/index.js:1
-#: build/blocks/design-calender/index.js:1
-#: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-process/index.js:1 build/blocks/design-radio/index.js:1
-#: build/blocks/design-table/index.js:1 build/blocks/design-title/index.js:1
-msgid "Italic display"
-msgstr ""
-
-#: build/607.js:1 build/blocks/design-radio/index.js:1
+#: build/17.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "add"
 msgstr ""
 
-#: build/607.js:1 build/blocks/design-radio/index.js:1
+#: build/17.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "Option Info Edit"
 msgstr ""
 
-#: build/607.js:1 build/blocks/design-radio/index.js:1
+#: build/17.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "Display Label"
 msgstr ""
 
-#: build/607.js:1 build/blocks/design-radio/index.js:1
+#: build/17.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "Option Value"
 msgstr ""
 
-#: build/607.js:1 build/blocks/design-radio/index.js:1
+#: build/17.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "Class Name"
 msgstr ""
 
-#: build/607.js:1 build/blocks/design-radio/index.js:1
+#: build/17.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "Save Changes"
 msgstr ""
 
-#: build/607.js:1 build/blocks/design-radio/index.js:1
-#: build/blocks/design-title/index.js:1
+#: build/17.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Confirm Deletion"
 msgstr ""
 
-#: build/607.js:1 build/blocks/design-radio/index.js:1
+#: build/17.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "Are you sure you want to delete this item?"
 msgstr ""
 
-#: build/607.js:1 build/blocks/design-radio/index.js:1
+#: build/17.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "Yes, Delete"
 msgstr ""
 
-#: build/607.js:1 build/blocks/design-radio/index.js:1
-#: build/blocks/design-title/index.js:1
+#: build/17.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Cancel"
 msgstr ""
 
-#: build/607.js:1
+#: build/17.js:1
 msgid "Select Element Settings"
 msgstr ""
 
-#: build/607.js:1 build/blocks/design-calender/index.js:1
+#: build/17.js:1
+#: build/blocks/design-calender/index.js:1
 #: build/blocks/design-checkbox/index.js:1
 #: build/blocks/design-radio/index.js:1
 msgid "name attribute name"
 msgstr ""
 
-#: build/607.js:1
+#: build/17.js:1
 msgid "Select Pattern"
 msgstr ""
 
-#: build/607.js:1
+#: build/17.js:1
 msgid "Single Select"
 msgstr ""
 
-#: build/607.js:1
+#: build/17.js:1
 msgid "Nulti Select"
 msgstr ""
 
-#: build/607.js:1
+#: build/17.js:1
 msgid "Place Folder Display"
 msgstr ""
 
-#: build/607.js:1 build/blocks/design-radio/index.js:1
+#: build/17.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "Option info Setting"
 msgstr ""
 
-#: build/607.js:1 build/blocks/design-button/index.js:1
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
 #: build/blocks/design-calender/index.js:1
 #: build/blocks/design-checkbox/index.js:1
-#: build/blocks/design-process/index.js:1 build/blocks/design-radio/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+msgid "Global settings"
+msgstr ""
+
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+msgid "Background Color Setting"
+msgstr ""
+
+#: build/17.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
 #: build/blocks/design-table/index.js:1
 msgid "Choose Block Background color"
 msgstr ""
 
-#: build/607.js:1
+#: build/17.js:1
 msgid "Choose Select Background color"
 msgstr ""
 
-#: build/607.js:1
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+msgid "Margin settings(mobile)"
+msgstr ""
+
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+msgid "Margin settings(desk top)"
+msgstr ""
+
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Padding settings(mobile)"
+msgstr ""
+
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Padding settings(desk top)"
+msgstr ""
+
+#: build/17.js:1
+#: build/399.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Is Shadow"
+msgstr ""
+
+#: build/17.js:1
 msgid "Option Style Settings"
 msgstr ""
 
-#: build/607.js:1
+#: build/17.js:1
 msgid "Option Color Setting"
 msgstr ""
 
-#: build/607.js:1
+#: build/17.js:1
 msgid "Choose Background color on mouse hover"
+msgstr ""
+
+#: build/399.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-radio/index.js:1
+msgid "Input element information setting"
+msgstr ""
+
+#: build/399.js:1
+msgid "ID and Name attribute name"
+msgstr ""
+
+#: build/399.js:1
+msgid "PlaceHolder"
+msgstr ""
+
+#: build/399.js:1
+msgid "Kind of Input Element"
+msgstr ""
+
+#: build/399.js:1
+msgid "Number Options"
+msgstr ""
+
+#: build/399.js:1
+msgid "Minimum value (min)"
+msgstr ""
+
+#: build/399.js:1
+msgid "Set the minimum allowed value."
+msgstr ""
+
+#: build/399.js:1
+msgid "Maximum value (max)"
+msgstr ""
+
+#: build/399.js:1
+msgid "Set the maximum allowed value."
+msgstr ""
+
+#: build/399.js:1
+msgid "Step"
+msgstr ""
+
+#: build/399.js:1
+msgid "Change the increment/decrement step for the value."
+msgstr ""
+
+#: build/399.js:1
+msgid "The minimum value (min) should not be greater than the maximum value (max)."
+msgstr ""
+
+#: build/399.js:1
+msgid "Address text box"
+msgstr ""
+
+#: build/399.js:1
+msgid "Focus Color Setting"
+msgstr ""
+
+#: build/399.js:1
+msgid "Choose Focus color"
+msgstr ""
+
+#: build/399.js:1
+msgid "Input Box style settings"
+msgstr ""
+
+#: build/399.js:1
+msgid "Free Width(mobile)"
+msgstr ""
+
+#: build/399.js:1
+msgid "Free Width(desk top)"
+msgstr ""
+
+#: build/399.js:1
+msgid "Line Height(mobile)"
+msgstr ""
+
+#: build/399.js:1
+msgid "Line Height(desk top)"
+msgstr ""
+
+#: build/399.js:1
+msgid "Color Settings"
+msgstr ""
+
+#: build/399.js:1
+msgid "Hide password"
+msgstr ""
+
+#: build/399.js:1
+msgid "Show password"
+msgstr ""
+
+#: build/399.js:1
+#: build/blocks/design-text-ctrl/view.js:1
+msgid "Please enter your postal code as 7 digits without hyphens."
+msgstr ""
+
+#: build/399.js:1
+#: build/blocks/design-text-ctrl/view.js:1
+msgid "Error fetching address"
+msgstr ""
+
+#: build/399.js:1
+#: build/blocks/design-text-ctrl/view.js:1
+msgid "No matching address found"
+msgstr ""
+
+#: build/399.js:1
+#: build/blocks/design-text-ctrl/view.js:1
+msgid "Communication failed"
+msgstr ""
+
+#: build/399.js:1
+#: build/blocks/design-text-ctrl/view.js:1
+msgid "The block to enter the address cannot be found."
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Shadow Type"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Normal"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Neumorphism"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Claymorphism"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Glassmorphism"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "unevenness"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Normal settings"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Spread"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Lateral direction"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Longitudinal direction"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Blur"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Shadow Color Setting"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Choose Shadow color"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Neumorphism settings"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Distance"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Intensity"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Claymorphism settings"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Opacity"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Grassmophism settings"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Glass blur"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Glass Opacity"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Show outline"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Size(mobile)"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Size(desktop)"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "font family"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "font weight"
+msgstr ""
+
+#: build/447.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-calender/index.js:1
+#: build/blocks/design-checkbox/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-table/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Italic display"
 msgstr ""
 
 #: build/blocks/code-highlight/index.js:1
@@ -689,7 +899,8 @@ msgstr ""
 msgid "Spacing Settings"
 msgstr ""
 
-#: build/blocks/code-highlight/index.js:1 build/gutenberg-ex.js:1
+#: build/blocks/code-highlight/index.js:1
+#: build/gutenberg-ex.js:1
 msgid "Margin settings"
 msgstr ""
 
@@ -731,81 +942,112 @@ msgstr ""
 msgid "Tooltip Color Setting"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
 #: build/blocks/design-title/index.js:1
-msgid ""
-"Select the icon from and enter Unicode (the upper right four digits of the "
-"selection dialog). "
+msgid "Narrow down by taxonomy"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Do not narrow down"
+msgstr ""
+
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Term"
+msgstr ""
+
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "The link goes to the archive page narrowed down to this term."
+msgstr ""
+
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-title/index.js:1
+msgid "Select the icon from and enter Unicode (the upper right four digits of the selection dialog). "
+msgstr ""
+
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
 msgid "Enter the URL for the image."
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
-msgid ""
-"Please select the first class name shown in the HTML code field of the "
-"selection dialog. "
+msgid "Please select the first class name shown in the HTML code field of the selection dialog. "
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
 msgid "Icon Types"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
 msgid "Awesome"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
 msgid "Image"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
 msgid "Avatar"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
 msgid "icon name"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
 msgid "Icon Family"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
 msgid "icon url"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
 msgid "Size"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
 msgid "spacing to end"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
 msgid "Arrangement"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
 msgid "left"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-title/index.js:1
 msgid "right"
 msgstr ""
@@ -822,7 +1064,8 @@ msgstr ""
 msgid "Select Button Type"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-radio/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "Button"
 msgstr ""
 
@@ -830,15 +1073,18 @@ msgstr ""
 msgid "Submit"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-title/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Link type"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-title/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Fixed Page"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-title/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Archive Page"
 msgstr ""
 
@@ -855,6 +1101,10 @@ msgid "Stretchable"
 msgstr ""
 
 #: build/blocks/design-button/index.js:1
+msgid "Overlay Menu"
+msgstr ""
+
+#: build/blocks/design-button/index.js:1
 msgid "Forward Page"
 msgstr ""
 
@@ -863,42 +1113,56 @@ msgid "Back Page"
 msgstr ""
 
 #: build/blocks/design-button/index.js:1
-msgid "No Link"
-msgstr ""
-
-#: build/blocks/design-button/index.js:1 build/blocks/design-title/index.js:1
-msgid "Link to the selected fixed page."
-msgstr ""
-
-#: build/blocks/design-button/index.js:1 build/blocks/design-title/index.js:1
-msgid "Link to the selected archive page"
-msgstr ""
-
-#: build/blocks/design-button/index.js:1 build/blocks/design-title/index.js:1
-msgid ""
-"Enter the URL freely. If you add [home_url]/ at the beginning, it will "
-"become the URL from the top of the site."
+msgid "Scroll to Top"
 msgstr ""
 
 #: build/blocks/design-button/index.js:1
-msgid ""
-"Hides child elements with the specified ID or class name. If not specified, "
-"hides the parent element of the button."
+msgid "No Link"
+msgstr ""
+
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Link to the selected fixed page."
+msgstr ""
+
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Link to the selected archive page"
+msgstr ""
+
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Enter the URL freely. If you add [home_url]/ at the beginning, it will become the URL from the top of the site."
+msgstr ""
+
+#: build/blocks/design-button/index.js:1
+msgid "Hides child elements with the specified ID or class name. If not specified, hides the parent element of the button."
+msgstr ""
+
+#: build/blocks/design-button/index.js:1
+msgid "Shows or hides the group with the specified form ID over the whole screen. Put a button of the same type with the same ID inside the group to close it."
 msgstr ""
 
 #: build/blocks/design-button/index.js:1
 msgid "This button is used to switch between multiple forms."
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-title/index.js:1
+#: build/blocks/design-button/index.js:1
+msgid "Scrolls the page to the top. The button fades out when the page is at the top, and fades in when the page can be scrolled up. Put it in a group and set the group's position to fixed. It is always shown in the editor."
+msgstr ""
+
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Select a fixed page to link to"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-title/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Select archive page to link to"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 msgid "Link to URL"
 msgstr ""
 
@@ -907,11 +1171,11 @@ msgid "Modal Child ID or ClassName"
 msgstr ""
 
 #: build/blocks/design-button/index.js:1
-msgid "Stretch setting"
+msgid "Target ID"
 msgstr ""
 
 #: build/blocks/design-button/index.js:1
-msgid "Target ID"
+msgid "Stretch setting"
 msgstr ""
 
 #: build/blocks/design-button/index.js:1
@@ -926,8 +1190,9 @@ msgstr ""
 msgid "Close Button Tex"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Open in new tab"
 msgstr ""
 
@@ -947,7 +1212,8 @@ msgstr ""
 msgid "Pseudo"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 msgid "Icon"
 msgstr ""
 
@@ -975,12 +1241,14 @@ msgstr ""
 msgid "Scale settings(desk top)"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-title/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-title/index.js:2
 #: build/gutenberg-ex.js:1
 msgid "Width"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-title/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-title/index.js:2
 #: build/gutenberg-ex.js:1
 msgid "Height"
 msgstr ""
@@ -989,17 +1257,20 @@ msgstr ""
 msgid "Button alignment"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-radio/index.js:1
 msgid "left alignment"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-radio/index.js:1
 msgid "center alignment"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-group/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-group/index.js:1
 #: build/blocks/design-radio/index.js:1
 msgid "right alignment"
 msgstr ""
@@ -1031,7 +1302,8 @@ msgstr ""
 msgid "Choose Disabled Input color"
 msgstr ""
 
-#: build/blocks/design-button/index.js:1 build/blocks/design-radio/index.js:1
+#: build/blocks/design-button/index.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "Choose Button Background color"
 msgstr ""
 
@@ -1092,9 +1364,7 @@ msgid "Short month name in the site language"
 msgstr ""
 
 #: build/blocks/design-calender/index.js:1
-msgid ""
-"Go to the Google Cloud Console, create a new project, enable the Google "
-"Calendar API in the project, and enter the API key you just created. "
+msgid "Go to the Google Cloud Console, create a new project, enable the Google Calendar API in the project, and enter the API key you just created. "
 msgstr ""
 
 #: build/blocks/design-calender/index.js:1
@@ -1102,9 +1372,7 @@ msgid "A block for display calender with designs"
 msgstr ""
 
 #: build/blocks/design-calender/index.js:1
-msgid ""
-"Google Calendar API key is not configured. Holidays cannot be displayed "
-"until a key is saved."
+msgid "Google Calendar API key is not configured. Holidays cannot be displayed until a key is saved."
 msgstr ""
 
 #: build/blocks/design-calender/index.js:1
@@ -1126,7 +1394,8 @@ msgid "Next year"
 msgstr ""
 
 #: build/blocks/design-calender/index.js:1
-#: build/blocks/design-calender/view.js:1 build/blocks/design-group/view.js:1
+#: build/blocks/design-calender/view.js:1
+#: build/blocks/design-group/view.js:1
 msgid "Close"
 msgstr ""
 
@@ -1147,9 +1416,7 @@ msgid "Monday"
 msgstr ""
 
 #: build/blocks/design-calender/index.js:1
-msgid ""
-"Select the day of the week that you want to place at the top of the "
-"calendar."
+msgid "Select the day of the week that you want to place at the top of the calendar."
 msgstr ""
 
 #: build/blocks/design-calender/index.js:1
@@ -1186,9 +1453,7 @@ msgid "Dialog"
 msgstr ""
 
 #: build/blocks/design-calender/index.js:1
-msgid ""
-"With the dialog style, clicking the year and month titles opens a dialog to "
-"choose the year and month."
+msgid "With the dialog style, clicking the year and month titles opens a dialog to choose the year and month."
 msgstr ""
 
 #: build/blocks/design-calender/index.js:1
@@ -1288,9 +1553,11 @@ msgid "Choose Label Background color"
 msgstr ""
 
 #: build/blocks/design-calender/index.js:1
-msgid ""
-"Switching the month selector replaces the current month control. Any design "
-"changes made to it will be lost. Continue?"
+msgid "Switching the month selector replaces the current month control. Any design changes made to it will be lost. Continue?"
+msgstr ""
+
+#: build/blocks/design-calender/view.js:1
+msgid "Holiday information could not be retrieved, so the calendar is shown without it."
 msgstr ""
 
 #: build/blocks/design-checkbox/index.js:1
@@ -1298,9 +1565,7 @@ msgid "A block for creating check boxes with designs"
 msgstr ""
 
 #: build/blocks/design-checkbox/index.js:1
-msgid ""
-"When using another design-checkbox as one of the options as an inner block, "
-"please use the same name."
+msgid "When using another design-checkbox as one of the options as an inner block, please use the same name."
 msgstr ""
 
 #: build/blocks/design-checkbox/index.js:1
@@ -1308,9 +1573,7 @@ msgid "Check to proceed"
 msgstr ""
 
 #: build/blocks/design-checkbox/index.js:1
-msgid ""
-"When it is the inner block of the block where the submit button is placed, "
-"the submit button is enabled by checking it."
+msgid "When it is the inner block of the block where the submit button is placed, the submit button is enabled by checking it."
 msgstr ""
 
 #: build/blocks/design-checkbox/index.js:1
@@ -1323,11 +1586,123 @@ msgid "Write Checkbox Label..."
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
-msgid "Position Setting"
+msgid "Scroll-linked effects"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
-msgid "Vertical"
+msgid "Use as the scroll scene"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "The height of this group minus one screen is the 0-100% range of the effect. Set the height in the normal layout settings."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "For example, set the height to 200vh and place a Design Group inside with a height of 100vh, sticky position and top 0, to keep the screen in place during the effect. Turn off \"Clip overflowing content\" and inner scrolling on ancestor groups."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Move with scrolling"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Set the parent Design Group as the scroll scene. The normal layout settings become the final position and the size at 100% scale."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Start position"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "From the center of the screen to the current layout"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "From a set offset to the current layout"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Keep the position"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Horizontal offset at start"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Vertical offset at start"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Start scale (%)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "100% is the normal width and height. Going from 50% to 100% grows from a small size to the normal size."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "End scale (%)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "This size is kept after the effect range. Only the appearance is scaled; the layout width and height do not change."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Start opacity"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Set 0 to fade in gradually. The display returns to normal at the end."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Effect start position (%)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Effect end position (%)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Easing"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Ease in and out"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Linear"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Also animate on mobile"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "When off, mobile shows the normal mobile layout. The normal layout is also used when the visitor prefers reduced motion."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Preview of this group (%)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "The preview currently follows the editor scroll. Move the slider to check this group manually."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "0% is the start of the effect and 100% is the end. This value is not saved. Deselecting returns to scroll-linked preview."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Back to scroll-linked preview"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Position Setting"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
@@ -1335,43 +1710,11 @@ msgid "Horizen"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
+msgid "Vertical"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
 msgid "Reset"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Animation Setting"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Is Animation"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Animation Pattern"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Animation duration time"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Animation delay time"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Animation Trigger"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Page Opend"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Enter Visible"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Slide Shown"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
@@ -1406,11 +1749,21 @@ msgstr ""
 msgid "InnerBlock Name"
 msgstr ""
 
-#: build/blocks/design-group/index.js:1 build/blocks/design-radio/index.js:1
+#: build/blocks/design-group/index.js:1
+msgid "Position expression"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Enter a CSS expression such as calc()"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "upper alignment"
 msgstr ""
 
-#: build/blocks/design-group/index.js:1 build/blocks/design-radio/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "lower alignment"
 msgstr ""
 
@@ -1446,11 +1799,13 @@ msgstr ""
 msgid "block"
 msgstr ""
 
-#: build/blocks/design-group/index.js:1 build/blocks/design-radio/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "virtical"
 msgstr ""
 
-#: build/blocks/design-group/index.js:1 build/blocks/design-radio/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "horizen"
 msgstr ""
 
@@ -1478,7 +1833,8 @@ msgstr ""
 msgid "stretch"
 msgstr ""
 
-#: build/blocks/design-group/index.js:1 build/blocks/design-radio/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "around stretch"
 msgstr ""
 
@@ -1490,7 +1846,8 @@ msgstr ""
 msgid "InnerBlock Cross Axis(DeskTop)"
 msgstr ""
 
-#: build/blocks/design-group/index.js:1 build/blocks/design-radio/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-radio/index.js:1
 msgid "beteen stretch"
 msgstr ""
 
@@ -1527,7 +1884,11 @@ msgid "Open Setting Modal"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
-msgid "Position Type"
+msgid "Position Type(Mobile)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Position Type(DeskTop)"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
@@ -1587,9 +1948,44 @@ msgid "Block Height(DeskTop)"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
-msgid ""
-"A block for storing and arranging multiple blocks. The position can be "
-"adjusted."
+msgid "Animation Setting"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Is Animation"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Animation Pattern"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Animation duration time"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Animation delay time"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Animation Trigger"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Page Opend"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Enter Visible"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Slide Shown"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "A block for storing and arranging multiple blocks. The position can be adjusted."
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
@@ -1653,6 +2049,22 @@ msgid "Is Menu"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
+msgid "Drawer side"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "From the left"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "From the right"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Menu button label"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
 msgid "Open by"
 msgstr ""
 
@@ -1665,11 +2077,7 @@ msgid "Event"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
-msgid ""
-"With Icon, the button shows the chosen icon and turns into a cross when "
-"open. With Event, no button is shown. Other blocks open the panel, for "
-"example when a date is clicked in the reservation calendar. It is closed "
-"with the close button, the backdrop or the Esc key."
+msgid "With Icon, the button shows the chosen icon and turns into a cross when open. With Event, no button is shown. Other blocks open the panel, for example when a date is clicked in the reservation calendar. It is closed with the close button, the backdrop or the Esc key."
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
@@ -1700,30 +2108,26 @@ msgstr ""
 msgid "Bottom"
 msgstr ""
 
-#: build/blocks/design-group/index.js:1 build/blocks/design-title/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Left"
 msgstr ""
 
-#: build/blocks/design-group/index.js:1 build/blocks/design-title/index.js:1
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Right"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
+msgid "Follow element (CSS selector)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "The button's vertical position follows the center of this element while it scrolls, and stops at the Top distance above. The button must be based on the top."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
 msgid "Backdrop Opacity"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Stacking Order"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "z-index"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid ""
-"Leave empty to use the default (100 for menus and positioned groups). Larger"
-" values come to the front."
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
@@ -1767,6 +2171,98 @@ msgid "unit"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
+msgid "Background image"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "The image is layered over the background color or gradient. Opacity applies to the background image only."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Change background image"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Select background image"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Background image preview"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Remove background image"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Use the same display settings as desktop"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Image size (mobile)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Image size (desktop)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Cover the area (cover)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Fit the whole image (contain)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Original size (auto)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Set the image width"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Background image width (px)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Repeat"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "No repeat"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Repeat in both directions"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Repeat horizontally"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Repeat vertically"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Background horizontal position (%)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Background vertical position (%)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Background image opacity"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "The background image is treated as decoration. Use an Image block for images that need a description."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
 msgid "Dimensions"
 msgstr ""
 
@@ -1775,11 +2271,120 @@ msgid "Content Style"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
+msgid "Stacking Order"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "z-index"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Leave empty to use the default (100 for menus and positioned groups). Larger values come to the front."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Scroll"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Clip overflowing content"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Scroll inside"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Scrolls only this group when its contents do not fit. The group needs a fixed height: full or a vh value, or the flex item setting (grow 1, shrink 1, basis 0) inside a column."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Scrollbar"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Standard"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Thin"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Scale when target is hidden"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Enlarges this group while the target element is scrolled out of view, and returns it to normal size when the target comes back. The group is not moved, only scaled."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Target (CSS selector)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "The element to watch, for example the menu body group's additional CSS class. Nothing happens when it is not found or not displayed."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Duration (ms)"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Scale origin"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Center"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Top left"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Top right"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Bottom left"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Bottom right"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
 msgid "Position moveable"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
 msgid "make it moveable"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Editing the mobile position (until moved, it follows the desktop position)."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Editing the desktop position (mobile follows it unless set separately)."
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Show on mobile"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Hide on mobile"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Show on desktop"
+msgstr ""
+
+#: build/blocks/design-group/index.js:1
+msgid "Hide on desktop"
 msgstr ""
 
 #: build/blocks/design-group/index.js:1
@@ -1798,11 +2403,13 @@ msgstr ""
 msgid "Show panel"
 msgstr ""
 
-#: build/blocks/design-group/view.js:1 build/gutenberg-ex.js:1
+#: build/blocks/design-group/view.js:1
+#: build/gutenberg-ex.js:1
 msgid "Collapse..."
 msgstr ""
 
-#: build/blocks/design-group/view.js:1 build/gutenberg-ex.js:1
+#: build/blocks/design-group/view.js:1
+#: build/gutenberg-ex.js:1
 msgid "See more..."
 msgstr ""
 
@@ -1810,10 +2417,12 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
-#: build/blocks/design-process/index.js:1 build/blocks/design-radio/index.js:1
+#: build/blocks/design-process/index.js:1
+#: build/blocks/design-radio/index.js:1
+#: build/blocks/design-select/index.js:1
 #: build/blocks/design-table/index.js:1
 #: build/blocks/design-text-ctrl/index.js:1
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Default"
 msgstr ""
 
@@ -1826,9 +2435,7 @@ msgid "A block for stylish display of process progress"
 msgstr ""
 
 #: build/blocks/design-process/index.js:1
-msgid ""
-"This block will not work unless the Form Send plugin block is a sibling "
-"block."
+msgid "This block will not work unless the Form Send plugin block is a sibling block."
 msgstr ""
 
 #: build/blocks/design-process/index.js:1
@@ -1905,6 +2512,11 @@ msgstr ""
 
 #: build/blocks/design-select/index.js:1
 #: build/blocks/design-text-ctrl/index.js:1
+msgid "Line"
+msgstr ""
+
+#: build/blocks/design-select/index.js:1
+#: build/blocks/design-text-ctrl/index.js:1
 msgid "Required"
 msgstr ""
 
@@ -1977,10 +2589,7 @@ msgid "Data style settings"
 msgstr ""
 
 #: build/blocks/design-table/index.js:1
-msgid ""
-"Inside a reservation block, the cell background follows the availability "
-"colors set in the reservation block. The background color here is used only "
-"for states that have no color there. The text color applies as usual."
+msgid "Inside a reservation block, the cell background follows the availability colors set in the reservation block. The background color here is used only for states that have no color there. The text color applies as usual."
 msgstr ""
 
 #: build/blocks/design-table/index.js:1
@@ -2000,9 +2609,7 @@ msgid "Cell size (desk top)"
 msgstr ""
 
 #: build/blocks/design-table/index.js:1
-msgid ""
-"Sets the width and height of each cell to the same value so that the cells "
-"become circles."
+msgid "Sets the width and height of each cell to the same value so that the cells become circles."
 msgstr ""
 
 #: build/blocks/design-table/index.js:1
@@ -2054,9 +2661,7 @@ msgid "Column gap (desk top)"
 msgstr ""
 
 #: build/blocks/design-table/index.js:1
-msgid ""
-"Space between the cells of a row. Leave empty to show each row as one item; "
-"with a value, every cell is rounded on its own."
+msgid "Space between the cells of a row. Leave empty to show each row as one item; with a value, every cell is rounded on its own."
 msgstr ""
 
 #: build/blocks/design-table/index.js:1
@@ -2064,9 +2669,11 @@ msgid "Row corner radius"
 msgstr ""
 
 #: build/blocks/design-table/index.js:1
-msgid ""
-"Rounds the left end of the first cell and the right end of the last cell in "
-"each row."
+msgid "Rounds the left end of the first cell and the right end of the last cell in each row."
+msgstr ""
+
+#: build/blocks/design-table/index.js:1
+msgid "Translate every heading and cell that has no text in this language yet? Existing text is kept."
 msgstr ""
 
 #: build/blocks/design-table/index.js:1
@@ -2079,10 +2686,6 @@ msgstr ""
 
 #: build/blocks/design-text-ctrl/index.js:1
 msgid "A block for styling text controls."
-msgstr ""
-
-#: build/blocks/design-text-ctrl/index.js:1
-msgid "Line"
 msgstr ""
 
 #: build/blocks/design-text-ctrl/index.js:1
@@ -2121,310 +2724,665 @@ msgstr ""
 msgid "User Format"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1 build/blocks/design-title/view.js:1
+#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/view.js:2
 msgid "Guest"
 msgstr ""
 
 #: build/blocks/design-title/index.js:1
+msgid "To choose continuous rotation, set the Design Group height and the Design Title width in %."
+msgstr ""
+
+#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/view.js:1
+msgid "To choose continuous rotation, place the title inside a Design Group."
+msgstr ""
+
+#. translators: 1: required width in px, 2: current height in px
+#: build/blocks/design-title/index.js:2
+#: build/blocks/design-title/view.js:2
+#, js-format
+msgid "To choose continuous rotation, make the inside of the parent high enough. Required width %1$dpx / height %2$dpx."
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+#: build/blocks/design-title/view.js:2
+msgid "To choose continuous rotation, give the parent Design Group a height as a number with a unit (fit, auto and % cannot be used)."
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+#: build/blocks/design-title/view.js:2
+msgid "To choose continuous rotation, set the Design Title width in %."
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
 msgid "Title Source Setting"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Title text"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Enter the text here when it is hard to click it on the canvas, such as inside a slide. It is applied when you leave this field."
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
 msgid "Title type"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Plaine"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Date"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Site Title"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Chatch Phrase"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Login User"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
-msgid ""
-"The Site Title and Chatch Phrase provide the ability to display whatever you"
-" set in the WordPress General Settings."
+#: build/blocks/design-title/index.js:2
+msgid "The Site Title and Chatch Phrase provide the ability to display whatever you set in the WordPress General Settings."
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Select the date format from the select box."
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 #, js-format
 msgid "Please enter the string to display. User name should be %s."
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "None"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Free Link"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+#: build/blocks/design-title/view.js:2
 msgid "Login"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Modal Open"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Language Switch"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
 msgid "Sub Menu"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "The input string is not in URL format."
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
-msgid ""
-"By specifying the title and two lines, the first line will be a link to the "
-"specified custom login static page, and the second line will be used for the"
-" logout process."
+#: build/blocks/design-title/index.js:2
+msgid "By specifying the title and two lines, the first line will be a link to the specified custom login static page, and the second line will be used for the logout process."
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Brings the element with the specified ID to the front."
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "When clicked, the site is shown in the selected language. The choice is remembered in a cookie."
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
 msgid "Allows the title to have a submenu."
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
-msgid ""
-"Choose a static page to display when you log in (Home will display the "
-"built-in login page)."
+#: build/blocks/design-title/index.js:2
+msgid "Choose a static page to display when you log in (Home will display the built-in login page)."
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Link URL"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Language to switch to"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
 msgid "Modal ID"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Submenu position settings"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Menu Alignment"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Based on title"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
-msgid ""
-"If unchecked, the parent menu will be used as the reference. If there is no "
-"parent menu, do not uncheck it."
+#: build/blocks/design-title/index.js:2
+msgid "If unchecked, the parent menu will be used as the reference. If there is no parent menu, do not uncheck it."
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Submenu on mobile"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Dropdown (overlay below)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
 msgid "Accordion (expand below)"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Slide in from the side"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Unique ID"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
-msgid ""
-"Set an ID for this block. Since this is an ID, please be careful not to "
-"duplicate it on the page by duplicating it, etc."
+#: build/blocks/design-title/index.js:2
+msgid "Set an ID for this block. Since this is an ID, please be careful not to duplicate it on the page by duplicating it, etc."
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Shadow settings"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Text outline and shadow"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Use text outline"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Outline color"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Inner outline color"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Outline width (% of font size)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "At 2%, a 100px font gets an outline of about 2px. It follows changes of the font size."
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Use a double outline"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Outer outline color setting"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Outer outline color"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Outer outline width (% of font size)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Use text shadow"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Text shadow color"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Shadow color"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Shadow horizontal offset (px)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Shadow vertical offset (px)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Shadow blur (px)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Text gradient"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Use a gradient on the text"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Gradient colors"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Start color"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "End color"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Gradient angle (degrees)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Character animation"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Animation type"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Appear one by one"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Rise up"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Marquee (continuous horizontal scroll)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Continuous rotation"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Enter the text once and it is repeated to fill the width. Edit it in the title text field of the settings tab."
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "The title width determines the circle diameter. The title height automatically matches its width. Set text size with the normal title settings."
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "The text is split into characters when the page is displayed. Screen readers read the original text."
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "The setting is kept. Rotation resumes when the conditions are met."
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Rotation direction"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Clockwise"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Counterclockwise"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Rotation period (seconds)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Scroll direction"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "To the left"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "To the right"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Scroll speed (px/s)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Gap between repetitions (px)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Pause on hover"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Start when"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Visible on screen"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Delay between characters (sec)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Duration of each character (sec)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Start delay (sec)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Play preview"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
 msgid "Title settings"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Heading size (mobile)"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Heading size (desk top)"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Same as the tag (theme default)"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "size"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
-msgid ""
-"Uses the size the theme defines for the chosen heading level. The HTML tag "
-"stays the same."
+#: build/blocks/design-title/index.js:2
+msgid "Fluid (min / screen width / max)"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Uses the size the theme defines for the chosen heading level. The HTML tag stays the same."
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Minimum size"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Screen width ratio (vw)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Maximum size"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "The size follows the screen width and stops at the minimum and the maximum. Narrow screens use the mobile settings."
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
 msgid "Width Value(mobile)"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Width Value(desk top)"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Add an underline"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "UnderLine settings"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Under Line Color Setting"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Choose Under Line color"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Underline direction"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
-msgid "Center"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Animation on hover"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Write vertically"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Wrap display"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Circle Marker Settings"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Circle Color Setting"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Choose Circle Background"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Circle Scale Setting"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Position Settings"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Second Circle Settings"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Second Circle"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Frame Settings"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Frame Type"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Cross Lines"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Arch"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Flag"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Corner Squares"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Line Color Setting"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Choose Line Color"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Line Width"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Line Length"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Line Length (%)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Line Gap"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Cross Offset"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Ornament Size"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Notch Depth"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Frame Space"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Show Accent"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Accent Color Setting"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Choose Accent Background"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Accent Size"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Accent Size (%)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Accent Slant"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Accent Position (%)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Arch Width (%)"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
+msgid "Accent Opacity"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
 msgid "Sub Copy Settings"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Copy Color Setting"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Copy Text"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Copy Alignment"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Icon settings"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Append icon"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Pending animations settings"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Pending animations"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Change heading level"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Changing a style resets the style-specific settings. Are you sure?"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Yes, Change"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Write Title text..."
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Select Date and Time"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Circle Marker"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
 msgid "Sub Copy"
 msgstr ""
 
-#: build/blocks/design-title/index.js:1
+#: build/blocks/design-title/index.js:2
+msgid "Frame"
+msgstr ""
+
+#: build/blocks/design-title/index.js:2
 msgid "A block with various styles applied to heading tags"
+msgstr ""
+
+#: build/blocks/design-title/view.js:2
+msgid "Logout"
 msgstr ""
 
 #: build/gutenberg-ex.js:1
@@ -2440,10 +3398,7 @@ msgid "Sets the size of the image to fit the parent element."
 msgstr ""
 
 #: build/gutenberg-ex.js:1
-msgid ""
-"The image fills the block and is cropped (cover) when its aspect ratio "
-"differs. To show the whole image, set Scale to Contain in Dimensions. A "
-"percentage height only works when the parent element has a set height."
+msgid "The image fills the block and is cropped (cover) when its aspect ratio differs. To show the whole image, set Scale to Contain in Dimensions. A percentage height only works when the parent element has a set height."
 msgstr ""
 
 #: build/gutenberg-ex.js:1
@@ -2499,228 +3454,60 @@ msgid "Border settings"
 msgstr ""
 
 #: build/gutenberg-ex.js:1
-msgid ""
-"The 'See more' button cannot be set when there are multiple inner blocks"
+msgid "The 'See more' button cannot be set when there are multiple inner blocks"
 msgstr ""
 
-#: build/blocks/code-highlight/block.json src/blocks/code-highlight/block.json
+#: build/blocks/code-highlight/block.json
 msgctxt "block title"
 msgid "Code HighLight"
 msgstr ""
 
-#: build/blocks/design-button/block.json src/blocks/design-button/block.json
+#: build/blocks/design-button/block.json
 msgctxt "block title"
 msgid "Design Button"
 msgstr ""
 
 #: build/blocks/design-calender/block.json
-#: src/blocks/design-calender/block.json
 msgctxt "block title"
 msgid "Design Calender"
 msgstr ""
 
 #: build/blocks/design-checkbox/block.json
-#: src/blocks/design-checkbox/block.json
 msgctxt "block title"
 msgid "Design CheckBox"
 msgstr ""
 
-#: build/blocks/design-group/block.json src/blocks/design-group/block.json
+#: build/blocks/design-group/block.json
 msgctxt "block title"
 msgid "Design Group"
 msgstr ""
 
-#: build/blocks/design-process/block.json src/blocks/design-process/block.json
+#: build/blocks/design-process/block.json
 msgctxt "block title"
 msgid "Design Process"
 msgstr ""
 
-#: build/blocks/design-radio/block.json src/blocks/design-radio/block.json
+#: build/blocks/design-radio/block.json
 msgctxt "block title"
 msgid "Design Radio"
 msgstr ""
 
-#: build/blocks/design-select/block.json src/blocks/design-select/block.json
+#: build/blocks/design-select/block.json
 msgctxt "block title"
 msgid "Design Select"
 msgstr ""
 
-#: build/blocks/design-table/block.json src/blocks/design-table/block.json
+#: build/blocks/design-table/block.json
 msgctxt "block title"
 msgid "Design Table"
 msgstr ""
 
 #: build/blocks/design-text-ctrl/block.json
-#: src/blocks/design-text-ctrl/block.json
 msgctxt "block title"
 msgid "Design Text Control"
 msgstr ""
 
-#: build/blocks/design-title/block.json src/blocks/design-title/block.json
+#: build/blocks/design-title/block.json
 msgctxt "block title"
 msgid "Design Title"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Title text"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid ""
-"Enter the text here when it is hard to click it on the canvas, such as "
-"inside a slide. It is applied when you leave this field."
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Fluid (min / screen width / max)"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Minimum size"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Screen width ratio (vw)"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Maximum size"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid ""
-"The size follows the screen width and stops at the minimum and the maximum. "
-"Narrow screens use the mobile settings."
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Character animation"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Animation type"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Appear one by one"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Rise up"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid ""
-"The text is split into characters when the page is displayed. Screen readers"
-" read the original text."
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Start when"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Visible on screen"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Delay between characters (sec)"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Duration of each character (sec)"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Start delay (sec)"
-msgstr ""
-
-#: build/blocks/design-title/index.js:1
-msgid "Play preview"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Stretch"
-msgstr ""
-
-#: build/blocks/design-button/index.js:1
-msgid "Scroll to Top"
-msgstr ""
-
-#: build/blocks/design-button/index.js:1
-msgid ""
-"Scrolls the page to the top. The button fades out when the page is at the "
-"top, and fades in when the page can be scrolled up. Put it in a group and "
-"set the group's position to fixed. It is always shown in the editor."
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Scale when target is hidden"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid ""
-"Enlarges this group while the target element is scrolled out of view, and "
-"returns it to normal size when the target comes back. The group is not "
-"moved, only scaled."
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Target (CSS selector)"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid ""
-"The element to watch, for example the menu body group's additional CSS "
-"class. Nothing happens when it is not found or not displayed."
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Duration (ms)"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Scale origin"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Top left"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Top right"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Bottom left"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Bottom right"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Position expression"
-msgstr ""
-
-#: build/blocks/design-group/index.js:1
-msgid "Enter a CSS expression such as calc()"
-msgstr ""
-
-#: src/blocks/design-group/edit.tsx
-msgid "Follow element (CSS selector)"
-msgstr ""
-
-#: src/blocks/design-group/edit.tsx
-msgid ""
-"The button's vertical position follows the center of this element while it "
-"scrolls, and stops at the Top distance above. The button must be based on "
-"the top."
-msgstr ""
-
-#: src/blocks/design-title/edit.tsx
-msgid ""
-"The title width determines the circle diameter. The title height "
-"automatically matches its width. Set text size with the normal title "
-"settings."
 msgstr ""

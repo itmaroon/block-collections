@@ -161,6 +161,16 @@
 		}
 
 		@include reset.mq(sp) {
+			// Floating menus stay outside normal flow, so account bars keep their height.
+			&.mobile_dropdown {
+				position: absolute;
+				top: 100%;
+				left: auto;
+				right: 0;
+				max-width: calc(100vw - 16px);
+				transform: scaleY(0);
+				transform-origin: right top;
+			}
 			&.mobile_virtical {
 				position: static;
 				max-height: 0;
@@ -219,7 +229,7 @@
 		}
 
 		//アコーディオン（真下に展開）：閉じている間は下向き
-		&.wp-block-itmar-design-title:has(> .submenu-block.mobile_virtical)
+		&.wp-block-itmar-design-title:has(> .submenu-block:is(.mobile_virtical, .mobile_dropdown))
 			:is(h1, h2, h3, h4, h5, h6)::before {
 			left: auto;
 			right: 10px;
@@ -229,7 +239,7 @@
 		}
 
 		//アコーディオンが開いたら上向き（畳む合図）
-		&.wp-block-itmar-design-title:has(> .submenu-block.mobile_virtical.visible)
+		&.wp-block-itmar-design-title:has(> .submenu-block:is(.mobile_virtical, .mobile_dropdown).visible)
 			:is(h1, h2, h3, h4, h5, h6)::before {
 			clip-path: polygon(50% 0, 100% 100%, 0 100%);
 		}
@@ -301,6 +311,9 @@
 		@include reset.mq(sp) {
 			//実際の高さは view.ts が中身を測って inline で入れる。
 			//100vh は JS が動かないときの保険。
+			&.mobile_dropdown {
+				transform: scaleY(1);
+			}
 			&.mobile_virtical {
 				max-height: 100vh;
 			}

@@ -36,6 +36,10 @@ const settings = {
 			name: "sub_copy",
 			label: __("Sub Copy", "block-collections"),
 		},
+		{
+			name: "frame",
+			label: __("Frame", "block-collections"),
+		},
 	],
 	attributes: {
 		...metadata.attributes,

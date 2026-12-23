@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 /** Use the title's percentage width, with a definite parent height as a prerequisite. */
 import { getTitleAnimationType } from "./titleAnimation";
 import { normalizeTextGradient } from "./textGradient";
@@ -43,7 +44,7 @@ export const mountCircleText = (
 	);
 	const area = group?.querySelector<HTMLElement>(":scope > .group_contents");
 	if (!wrap || !heading || !area) {
-		options.onLayout?.({allowed:false,reason:"連続回転を選ぶには、Design Groupの中に配置してください。",width:0,height:0});
+		options.onLayout?.({allowed:false,reason:__("To choose continuous rotation, place the title inside a Design Group.", "block-collections"),width:0,height:0});
 		return () => {};
 	}
 	const rotating = getTitleAnimationType(attributes) === "rotate";
@@ -116,9 +117,11 @@ export const mountCircleText = (
 		const fixedHeight = groupSize?.height_val === "free" &&
 			!!heightValue && CSS.supports("height", heightValue) &&
 			!/auto|content|initial|inherit|unset|revert|%|var\(/i.test(heightValue);
-		const reason = !percent ? "連続回転を選ぶには、Design Titleの幅を％で指定してください。" : !fixedHeight
-			? "連続回転を選ぶには、親のDesign Groupに高さを数値と単位で指定してください（fit・自動・％は使用できません）。"
-			: h + 0.5 < required ? `連続回転を選ぶには、親の内側の高さを確保してください。必要幅 ${Math.round(required)}px ／ 高さ ${Math.round(h)}px。` : "";
+		const reason = !percent ? __("To choose continuous rotation, set the Design Title width in %.", "block-collections") : !fixedHeight
+			? __("To choose continuous rotation, give the parent Design Group a height as a number with a unit (fit, auto and % cannot be used).", "block-collections")
+			: h + 0.5 < required ? sprintf(
+				/* translators: 1: required width in px, 2: current height in px */
+				__("To choose continuous rotation, make the inside of the parent high enough. Required width %1$dpx / height %2$dpx.", "block-collections"), Math.round(required), Math.round(h)) : "";
 		const allowed = !reason && required > 0;
 		const layout = {allowed,reason,width:Math.round(required * 100) / 100,height:Math.round(h * 100) / 100};
 		const key = JSON.stringify(layout);

@@ -53,6 +53,7 @@ import { createBlock } from "@wordpress/blocks";
 import type { BlockInstance } from "@wordpress/blocks";
 import type {
 	CalendarEditProps,
+	CalendarAttributes,
 	CalendarSelectItem,
 	CalendarPosition,
 	BoxValues,

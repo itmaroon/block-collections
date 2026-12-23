@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import type { BorderBoxControl, BoxControl } from "@wordpress/components";
+import type { radius_prm, space_prm } from "itmar-block-packages/front";
 
 export interface BoxValues {
 	top: string;
@@ -17,12 +19,15 @@ export interface FontStyle {
 
 export interface TooltipAttributes {
 	font_style: FontStyle;
-	color: string;
+	color?: string;
 	bgColor?: string;
 	bgGradient?: string;
-	border: BoxValues;
-	borderRadius: { value: string };
-	padding: { default: BoxValues; mobile: BoxValues };
+	border: ComponentProps<typeof BorderBoxControl>["value"];
+	borderRadius: Parameters<typeof radius_prm>[0];
+	padding: {
+		default: ComponentProps<typeof BoxControl>["values"];
+		mobile: ComponentProps<typeof BoxControl>["values"];
+	};
 	tooltip_text?: string;
 	[key: string]: unknown;
 }
@@ -35,6 +40,20 @@ export interface ToolTipsProps {
 
 export interface LabelStyleAttributes {
 	htmlFor?: string;
+	font_style_label?: Partial<FontStyle>;
+	bgColor_label?: string;
+	bgGradient_label?: string;
+	textColor_label?: string;
+	radius_label?: Parameters<typeof radius_prm>[0];
+	border_label?: Record<string, unknown>;
+	padding_label?: Parameters<typeof space_prm>[0];
+	labelSpace?: string;
+	labelWidth?: string;
+	default_pos?: { labelPos?: string };
+	mobile_pos?: { labelPos?: string };
+	shadow_result?: Record<string, string | number>;
+	is_shadow?: boolean;
+	className?: string;
 	[key: string]: unknown;
 }
 

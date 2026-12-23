@@ -231,6 +231,12 @@ export default function save(
 	}
 
 	const backdropVars: Record<string, string> = {};
+	// New side-selectable drawers keep their trigger above their own panel.
+	// Unconfigured legacy drawers retain the exact existing save output.
+	if (hamburger_style?.drawerSide && typeof zIndex === "number") {
+		hamburgerVars.zIndex = String(zIndex + 2);
+		backdropVars.zIndex = String(zIndex);
+	}
 	if (hamburger_style?.backdropColor)
 		backdropVars["--itmar-hamburger-backdrop"] = hamburger_style.backdropColor;
 	if (typeof hamburger_style?.backdropOpacity === "number")
@@ -254,6 +260,7 @@ export default function save(
 							style={isIconMenu ? { ...hamburgerVars, ...menuIconVars(menuIcon) } : hamburgerVars}
 							aria-expanded="false"
 							aria-controls={wrapId}
+							{...(hamburger_style?.buttonLabel ? {"aria-label":hamburger_style.buttonLabel} : {})}
 							{...(hamburger_style?.followSelector
 								? { "data-follow-target": hamburger_style.followSelector }
 								: {})}

@@ -383,7 +383,7 @@ jQuery(function ($) {
 					calenderRender(dateArea, dateValues, name, weekTop, isClear);
 					const calenderRenderedEvent = new CustomEvent("calender_rendered");
 					rootBlock[0]?.dispatchEvent(calenderRenderedEvent);
-					console.warn("祝日情報を取得できなかったため通常表示にしました。", error);
+					console.warn(__("Holiday information could not be retrieved, so the calendar is shown without it.", "block-collections"), error);
 				}
 			} else {
 				const dateValues = generateMonthCalendar(selectedMonth);

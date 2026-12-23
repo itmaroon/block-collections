@@ -414,7 +414,7 @@ export default function Edit(props: DesignButtonEditProps) {
 			iframeInstance?.contentWindow?.document ??
 			document;
 
-		const el = targetDocument.querySelector(
+		const el = targetDocument.querySelector<HTMLElement>(
 			`[data-block="${stretchClientId}"]`,
 		);
 

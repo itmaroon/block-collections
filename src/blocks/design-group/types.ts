@@ -89,6 +89,8 @@ export interface ParallaxValue {
 /** ハンバーガーボタンと背景の色。スコープCSSが届かない位置にあるため、
  *  save() が要素へCSS変数として載せ、style.scss が var() で受ける。 */
 export interface HamburgerStyle {
+ drawerSide?: "left" | "right";
+ buttonLabel?: string;
 	barColor?: string;
 	barOpenColor?: string;
 	backdropColor?: string;
@@ -129,6 +131,7 @@ export interface GroupAttributes {
 	zIndex?: number;
 	/** Scroll only this group when its contents do not fit. Unset does nothing */
 	scrollInside?: boolean;
+	scrollbarStyle?: "thin";
 	clipContent?: boolean;
 	/** 対象の要素が画面から外れたとき、このグループを拡大する */
 	scrollScale?: {

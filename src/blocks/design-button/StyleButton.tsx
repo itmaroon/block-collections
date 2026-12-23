@@ -14,7 +14,7 @@ import type { DesignButtonAttributes } from "./types";
 import { MEDIA_MOBILE } from "../breakpoints";
 
 type ShadowState = Parameters<typeof ShadowElm>[0];
-type ArrowDirection = NonNullable<Parameters<typeof Arrow>[0]["direction"]>;
+type ArrowDirection = NonNullable<NonNullable<Parameters<typeof Arrow>[0]>["direction"]>;
 
 /**
  * ボタンのエディタ・フロントエンド共通のスコープ付きCSSを生成する。

@@ -7,6 +7,7 @@ declare global {
 	const itmar_calendar_option: {
 		holidaysUrl?: string;
 		saveKeyUrl?: string;
+		keyStatusUrl?: string;
 		apiConfigured?: boolean;
 	};
 }

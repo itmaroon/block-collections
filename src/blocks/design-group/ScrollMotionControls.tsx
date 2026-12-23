@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import {
 	PanelBody,
 	ToggleControl,
@@ -25,23 +26,22 @@ export function ScrollMotionControls({
 	const change = (patch: ScrollMotion) =>
 		setAttributes({ scrollMotion: { ...cfg, ...patch } });
 	return (
-		<PanelBody title="スクロール連動の演出" initialOpen={false}>
+		<PanelBody title={__("Scroll-linked effects", "block-collections")} initialOpen={false}>
 			<ToggleControl
-				label="スクロール演出の基準にする"
+				label={__("Use as the scroll scene", "block-collections")}
 				checked={!!attributes.scrollScene}
 				onChange={(checked) =>
 					setAttributes({ scrollScene: checked ? true : undefined })
 				}
-				help="このグループの高さから画面1枚分を引いた距離が、演出の0〜100%になります。高さは通常の配置設定で指定します。"
+				help={__("The height of this group minus one screen is the 0-100% range of the effect. Set the height in the normal layout settings.", "block-collections")}
 			/>
 			{attributes.scrollScene && (
 				<p>
-					高さを例として200vhにし、内側に高さ100vh・追従（sticky）・上0のDesign
-					Groupを配置すると、画面を保ちながら演出できます。祖先の「はみ出しを隠す」「内部スクロール」はOFFにしてください。
+					{__("For example, set the height to 200vh and place a Design Group inside with a height of 100vh, sticky position and top 0, to keep the screen in place during the effect. Turn off \"Clip overflowing content\" and inner scrolling on ancestor groups.", "block-collections")}
 				</p>
 			)}
 			<ToggleControl
-				label="スクロールに連動して動かす"
+				label={__("Move with scrolling", "block-collections")}
 				checked={attributes.scrollMotion !== undefined}
 				onChange={(checked) => {
 					setPreview(null);
@@ -57,17 +57,17 @@ export function ScrollMotionControls({
 							: undefined,
 					});
 				}}
-				help="親のDesign Groupを演出の基準にしてください。通常の配置設定が、移動後の位置と拡大率100%の大きさになります。"
+				help={__("Set the parent Design Group as the scroll scene. The normal layout settings become the final position and the size at 100% scale.", "block-collections")}
 			/>
 			{attributes.scrollMotion !== undefined && (
 				<>
 					<SelectControl
-						label="開始時の位置"
+						label={__("Start position", "block-collections")}
 						value={cfg.origin}
 						options={[
-							{ label: "画面の中央から現在の配置へ", value: "center" },
-							{ label: "指定した移動量から現在の配置へ", value: "offset" },
-							{ label: "位置を変えない", value: "none" },
+							{ label: __("From the center of the screen to the current layout", "block-collections"), value: "center" },
+							{ label: __("From a set offset to the current layout", "block-collections"), value: "offset" },
+							{ label: __("Keep the position", "block-collections"), value: "none" },
 						]}
 						onChange={(origin) =>
 							change({ origin: origin as ScrollMotion["origin"] })
@@ -80,8 +80,8 @@ export function ScrollMotionControls({
 									key={axis}
 									label={
 										axis === "x"
-											? "開始時の横方向のずれ"
-											: "開始時の縦方向のずれ"
+											? __("Horizontal offset at start", "block-collections")
+											: __("Vertical offset at start", "block-collections")
 									}
 									value={cfg[axis]}
 									units={[
@@ -97,34 +97,34 @@ export function ScrollMotionControls({
 						</>
 					)}
 					<RangeControl
-						label="開始時の拡大率（%）"
+						label={__("Start scale (%)", "block-collections")}
 						value={cfg.scaleStart}
 						min={0}
 						max={400}
 						step={1}
 						onChange={(scaleStart) => change({ scaleStart: scaleStart ?? 100 })}
-						help="100%が通常の幅・高さです。50%から100%にすると、小さな表示から通常の大きさへ拡大します。"
+						help={__("100% is the normal width and height. Going from 50% to 100% grows from a small size to the normal size.", "block-collections")}
 					/>
 					<RangeControl
-						label="終了時の拡大率（%）"
+						label={__("End scale (%)", "block-collections")}
 						value={cfg.scaleEnd}
 						min={0}
 						max={400}
 						step={1}
 						onChange={(scaleEnd) => change({ scaleEnd: scaleEnd ?? 100 })}
-						help="演出区間を過ぎても、この大きさを維持します。レイアウト上の幅・高さは変えず、見た目を拡大・縮小します。"
+						help={__("This size is kept after the effect range. Only the appearance is scaled; the layout width and height do not change.", "block-collections")}
 					/>
 					<RangeControl
-						label="開始時の不透明度"
+						label={__("Start opacity", "block-collections")}
 						value={cfg.opacity}
 						min={0}
 						max={1}
 						step={0.05}
 						onChange={(opacity) => change({ opacity })}
-						help="0にすると徐々に表示します。終了時は通常の表示に戻ります。"
+						help={__("Set 0 to fade in gradually. The display returns to normal at the end.", "block-collections")}
 					/>
 					<RangeControl
-						label="演出の開始位置（%）"
+						label={__("Effect start position (%)", "block-collections")}
 						value={cfg.start}
 						min={0}
 						max={99}
@@ -134,38 +134,38 @@ export function ScrollMotionControls({
 						}}
 					/>
 					<RangeControl
-						label="演出の終了位置（%）"
+						label={__("Effect end position (%)", "block-collections")}
 						value={cfg.end}
 						min={cfg.start + 1}
 						max={100}
 						onChange={(end) => change({ end })}
 					/>
 					<SelectControl
-						label="変化の仕方"
+						label={__("Easing", "block-collections")}
 						value={cfg.easing}
 						options={[
-							{ label: "ゆっくり始まり、ゆっくり止まる", value: "smooth" },
-							{ label: "一定", value: "linear" },
+							{ label: __("Ease in and out", "block-collections"), value: "smooth" },
+							{ label: __("Linear", "block-collections"), value: "linear" },
 						]}
 						onChange={(easing) =>
 							change({ easing: easing as ScrollMotion["easing"] })
 						}
 					/>
 					<ToggleControl
-						label="モバイルでも動かす"
+						label={__("Also animate on mobile", "block-collections")}
 						checked={cfg.mobile}
 						onChange={(mobile) => change({ mobile })}
-						help="OFFのときは、モバイルの通常の配置で表示します。動きを減らす設定でも通常の配置になります。"
+						help={__("When off, mobile shows the normal mobile layout. The normal layout is also used when the visitor prefers reduced motion.", "block-collections")}
 					/>
 					<RangeControl
-						label="このグループのプレビュー（%）"
+						label={__("Preview of this group (%)", "block-collections")}
 						value={preview ?? 0}
 						min={0}
 						max={100}
 						onChange={(value) => setPreview(value ?? 100)}
-						help={preview === null ? "現在はエディターのスクロールに連動しています。スライダーを操作すると、このグループだけを手動確認できます。" : "0%が演出開始、100%が演出終了です。この値は保存されません。選択解除するとスクロール連動に戻ります。"}
+						help={preview === null ? __("The preview currently follows the editor scroll. Move the slider to check this group manually.", "block-collections") : __("0% is the start of the effect and 100% is the end. This value is not saved. Deselecting returns to scroll-linked preview.", "block-collections")}
 					/>
-					{preview !== null && <Button variant="secondary" onClick={() => setPreview(null)}>スクロール連動に戻す</Button>}
+					{preview !== null && <Button variant="secondary" onClick={() => setPreview(null)}>{__("Back to scroll-linked preview", "block-collections")}</Button>}
 				</>
 			)}
 		</PanelBody>

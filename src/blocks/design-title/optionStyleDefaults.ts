@@ -1,4 +1,5 @@
 import type { TitleOptionStyle } from "./types";
+import { frameTypeDefaults } from "./frame";
 
 /** スタイル（サブコピー／円マーカー）ごとの optionStyle の初期値。 */
 export const circleMarkerDefaults = (): TitleOptionStyle => ({
@@ -52,10 +53,22 @@ export const subCopyDefaults = (): TitleOptionStyle => ({
 	},
 });
 
+export const frameDefaults = (): TitleOptionStyle => ({
+	styleName: "is-style-frame",
+	frameType: "cross",
+	colorVal_line: "var(--itmar-content)",
+	lineWidth: 1,
+	isAccent: true,
+	colorVal_accent: "var(--itmar-accent-1)",
+	accentOpacity: 0.8,
+	...frameTypeDefaults.cross,
+});
+
 const styleOf = (className?: string): TitleOptionStyle | null => {
 	const classes = String(className || "").split(/\s+/);
 	if (classes.includes("is-style-circle_marker")) return circleMarkerDefaults();
 	if (classes.includes("is-style-sub_copy")) return subCopyDefaults();
+	if (classes.includes("is-style-frame")) return frameDefaults();
 	return null;
 };
 
@@ -68,7 +81,8 @@ const styleOf = (className?: string): TitleOptionStyle | null => {
  *
  * 足りない項目だけを初期値で補う。設定済みの値は変えない。コピーの文字は、
  * 初期値の「SAMPLE」を持ち込まず、未設定なら空にする。
- * 別のスタイルの設定が残っている（styleName が違う）ときは補わず null を返す。
+ * 別のスタイルの設定が残っている（styleName が違う）ときは、クラスのスタイルにそろえる。
+ * そのスタイルで使う項目だけを引き継ぎ、残りは初期値にする。
  */
 export const completeOptionStyle = (
 	className: string | undefined,
@@ -76,14 +90,27 @@ export const completeOptionStyle = (
 ): TitleOptionStyle | null => {
 	const defaults = styleOf(className);
 	if (!defaults) return null;
-	const current = optionStyle ?? {};
-	if (current.styleName && current.styleName !== defaults.styleName) return null;
+	let current: TitleOptionStyle = optionStyle ?? {};
+	const mismatched =
+		!!current.styleName && current.styleName !== defaults.styleName;
+	if (mismatched) {
+		const own = new Set(Object.keys(defaults));
+		if (defaults.styleName === "is-style-frame") {
+			Object.values(frameTypeDefaults).forEach((values) =>
+				Object.keys(values).forEach((key) => own.add(key)),
+			);
+			own.add("gradientVal_accent");
+		}
+		current = Object.fromEntries(
+			Object.entries(current).filter(([key]) => own.has(key)),
+		);
+	}
 	const keys = Object.keys(defaults);
 	const missing = keys.some((k) => current[k] === undefined);
-	if (!missing) return current;
+	if (!missing && !mismatched) return current;
 	return {
 		...defaults,
-		copy_content: "",
+		...(defaults.styleName === "is-style-frame" ? {} : { copy_content: "" }),
 		...Object.fromEntries(
 			Object.entries(current).filter(([, v]) => v !== undefined),
 		),
